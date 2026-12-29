@@ -25,7 +25,7 @@ const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   { icon: Rocket, value: "$75M+", label: "Creator Impact" },
   { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
-  { icon: Timer, value: "14", label: "Hire to Promotion (avg.)" },
+  { icon: Timer, value: "8", label: "Hire to Promotion (avg.)" },
   { icon: Layers, value: "4+", label: "Team Skillset" },
 ];
 function Sky() {
@@ -215,7 +215,7 @@ function Hero() {
               <Icon />
               <strong>
                 {value}
-                {value === "14" && <span> Months</span>}
+                {value === "8" && <span> Months</span>}
               </strong>
               {label}
             </div>
