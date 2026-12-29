@@ -2,7 +2,7 @@
 export const metricSets = [
   {
     "id": "individual",
-    "tab": "Individual",
+    "tab": "As Individual Contributor",
     "kind": "column",
     "rows": [
       {
@@ -105,7 +105,7 @@ export const metricSets = [
   },
   {
     "id": "impact",
-    "tab": "Total impact",
+    "tab": "Total Impact",
     "kind": "donut",
     "rows": [
       {
@@ -143,7 +143,7 @@ export const metricSets = [
   },
   {
     "id": "team",
-    "tab": "Team leader",
+    "tab": "As Team Leader",
     "kind": "line",
     "rows": [
       {
