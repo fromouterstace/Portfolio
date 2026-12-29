@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { trackEvent } from "./lib/analytics";
 import { library } from "./library-data";
 
@@ -8,8 +8,19 @@ export default function Library() {
   const group = library[active];
 
   return (
-    <div className="library">
-      <h3>The full library</h3>
+    <details
+      className="library"
+      onToggle={(e) => {
+        if (e.currentTarget.open) trackEvent("library_opened");
+      }}
+    >
+      <summary>
+        <h2>
+          The full library
+          <b />
+        </h2>
+        <Plus />
+      </summary>
       <div className="tabs">
         {library.map((g, i) => (
           <button
@@ -58,6 +69,6 @@ export default function Library() {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }

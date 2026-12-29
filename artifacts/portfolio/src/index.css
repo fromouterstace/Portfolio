@@ -676,3 +676,9 @@ footer details img {
 .links a {
   gap: 4px;
 }
+.library > summary {
+  display: flex;
+}
+.library > summary h2 {
+  margin: 0;
+}
