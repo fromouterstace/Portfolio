@@ -62,7 +62,7 @@ export const resume = [
   "●Implemented team Sales Enablement and Operations measures that 3x’d win rate and increased sales velocity by 24%",
   "●Techstars Adjunct Mentor (W21, Japanese Clean Tech), advising startup founders on D2C ecommerce GTM strategies",
   "PROFESSIONAL EXPERIENCE",
-  "Founding Product Manager and Full-Stack Developer, Texas Counter Fitters | May 2025 – January 2026",
+  "Founding Product Manager and Full-Stack Developer, Texas Counter Fitters | May 2025 – Present",
   "●Built Etch, an ERP platform for the natural stone industry, as sole developer in about eight months",
   "●Designed a Claude vision workflow that turns supplier invoices and packing lists into structured data, to replace manual entry that took 20 minutes per invoice",
   "●Interviewed procurement, operations, sales and finance teams, then demoed the product and shaped it around their workflows",
