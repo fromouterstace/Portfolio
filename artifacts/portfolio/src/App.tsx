@@ -117,7 +117,6 @@ function Hero() {
   const [open, set] = useState(false);
   return (
     <div className="sky" id="home">
-      <Sky />
       <div className="wrap">
         <header
           onKeyDown={(e) => {
@@ -402,6 +401,7 @@ function Work() {
 function App() {
   return (
     <>
+      <Sky />
       <Hero />
       <main>
         <Work />

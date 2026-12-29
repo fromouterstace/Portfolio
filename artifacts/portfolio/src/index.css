@@ -114,7 +114,8 @@ nav,
   background: radial-gradient(ellipse at 75% 50%, #20232d66, transparent 49%);
 }
 .stars {
-  position: absolute;
+  position: fixed;
+  pointer-events: none;
   inset: 0;
   z-index: -1;
   width: 100%;
@@ -327,7 +328,7 @@ h3 {
 }
 #data,
 footer {
-  background: #13151b;
+  background: #8c9bd00d;
 }
 #data strong {
   display: block;
@@ -545,6 +546,7 @@ footer details img {
   li {
     color: #222;
   }
+  .stars,
   .sky,
   section:not(#resume),
   footer,
