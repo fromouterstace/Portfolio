@@ -326,6 +326,7 @@ h3 {
   margin: 0;
   padding: 17px 0;
 }
+#performance,
 #data,
 footer {
   background: #8c9bd00d;
@@ -590,9 +591,6 @@ footer details img {
     padding: 11px;
   }
 }
-.metrics {
-  margin-bottom: 72px;
-}
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -633,10 +631,6 @@ footer details img {
   .refs li {
     grid-template-columns: 1fr;
   }
-}
-#data .refs strong {
-  margin: 0;
-  font-size: 15px;
 }
 .library {
   margin-top: 64px;

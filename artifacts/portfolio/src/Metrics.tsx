@@ -54,7 +54,11 @@ export default function Metrics() {
 
   return (
     <div className="wrap metrics">
-      <h3>Performance metrics</h3>
+      <small>02 / Performance &amp; Impact</small>
+      <h2>
+        Performance and Impact
+        <b />
+      </h2>
       <div className="tabs">
         {metricSets.map((s, i) => (
           <button

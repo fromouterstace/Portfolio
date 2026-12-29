@@ -451,11 +451,13 @@ function App() {
       <Hero />
       <main>
         <Work />
-        <section id="data">
+        <section id="performance">
           <Metrics />
+        </section>
+        <section id="data">
           <div className="wrap split" id="reviews">
             <div>
-              <small>02 / Open-source datasets</small>
+              <small>03 / Open-source datasets</small>
               <h2>
                 Check my math
                 <b />
@@ -489,7 +491,7 @@ function App() {
           </div>
         </section>
         <section className="wrap" id="testimonials">
-          <small>03 / Testimonials</small>
+          <small>04 / Testimonials</small>
           <h2>
             Don’t take my word for it
             <b />
@@ -515,7 +517,7 @@ function App() {
           ))}
         </section>
         <section className="wrap" id="resume">
-          <small>04 / Resume</small>
+          <small>05 / Resume</small>
           <h2>
             Stacy Bradford
             <b />
@@ -564,7 +566,7 @@ function App() {
         <div className="wrap">
           <div className="split">
             <div>
-              <small>05 / Contact</small>
+              <small>06 / Contact</small>
               <h2>
                 Get in touch
                 <b />
