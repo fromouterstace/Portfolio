@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "M5bdAgwnqDE9S-VqBDDDS"
+uri = "file://artifacts/portfolio/public/social-share.jpg"
+type = "image"
+title = "Social share image"
+description = "Link preview image with the moon portrait of Stacy and Nigel"
+logical_id = "633e4e00-78a5-4e6e-98a4-f1cdf72d5f5e"
+content_hash = "sha256:95c5926dddf99eb5a0dd3268a25b7d76f391c82ee270a931ba7ae6710ffe64d8"
+size = 120396
+mtime_ms = 1798576846701
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:02ee427c-7d02-4a11-a821-908c469722a7/633e4e00-78a5-4e6e-98a4-f1cdf72d5f5e/82367faf-9bbe-4d93-a65f-98b86eefc462"
+storage_version_token = "1798576852819385"
+content_type = "image/jpeg"
