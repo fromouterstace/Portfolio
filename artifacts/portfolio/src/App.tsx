@@ -24,7 +24,7 @@ const nav = ["Work", "Datasets", "Testimonials", "Resume"];
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   { icon: Rocket, value: "$75M+", label: "Creator Impact" },
-  { icon: Trophy, value: "5x", label: "Annual Team Leader" },
+  { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
   { icon: Timer, value: "14", label: "Hire to Promotion (avg.)" },
   { icon: Layers, value: "4+", label: "Team Skillset" },
 ];
@@ -287,7 +287,7 @@ function Work() {
         <h3>One Skunkworks. Two quarters.</h3>
         <p>
           The Growth Team I led earned this one. With unbiased data and
-          countless hours of team effort, we drove 9x customer acquisition,
+          countless hours of team effort, we drove 10x customer acquisition,
           roughly doubled revenue and delivered $30M+ in additional creator
           impact. Growth hacked revenue? Around $2M+.
         </p>
@@ -524,10 +524,10 @@ function App() {
           </h2>
           <div className="resumeText">
             <p>
-              Senior sales leader and go-to-market strategist. My 9+ year quest
-              for checkmarks took me from a founding team at a seed-stage
-              startup to leadership at a Series B. Next up? Mission-passion fit
-              at a Series Me.
+              Senior GTM leader, Techstars Adjunct Mentor and AI-driven problem
+              solver with 9+ years of B2B SaaS experience, from seed-stage
+              startups to Series B leadership. Next up? Mission-passion fit at a
+              Series Me.
             </p>
             <details
               onToggle={(e) => {
