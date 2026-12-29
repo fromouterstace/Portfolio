@@ -15,6 +15,7 @@ import {
   Printer,
 } from "lucide-react";
 import Metrics from "./Metrics";
+import Library from "./Library";
 import { trackEvent } from "./lib/analytics";
 import { files, quotes, resume, urls } from "./data";
 const base = import.meta.env.BASE_URL;
@@ -402,7 +403,7 @@ function Work() {
             loading="lazy"
             style={{ aspectRatio: "16/9" }}
             title="Seven & Me unboxing"
-            src="https://www.youtube.com/embed/zrOhpV5352c"
+            src="https://www.youtube.com/embed/twLERb3jtmA"
             allowFullScreen
           />
         }
@@ -413,7 +414,7 @@ function Work() {
           it “the worst unboxing ever!” It’s also Indiegogo’s most viewed and
           most commented unboxing on YouTube.
         </p>
-        <Out url="https://www.youtube.com/embed/zrOhpV5352c">
+        <Out url="https://www.youtube.com/watch?v=twLERb3jtmA">
           Open the video
         </Out>
       </Project>
@@ -439,6 +440,7 @@ function Work() {
         />
         <Out url={urls[289]}>Explore the Startup Series</Out>
       </Project>
+      <Library />
     </section>
   );
 }

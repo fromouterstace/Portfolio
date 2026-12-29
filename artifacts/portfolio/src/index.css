@@ -638,3 +638,41 @@ footer details img {
   margin: 0;
   font-size: 15px;
 }
+.library {
+  margin-top: 64px;
+}
+.library ul {
+  list-style: none;
+  padding: 0;
+}
+.library li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-top: var(--line);
+}
+.library li > div:first-child {
+  flex: 1 1 280px;
+}
+.library strong {
+  display: block;
+}
+.library span,
+.library p {
+  font-size: 14px;
+  color: #c5c4c9;
+}
+.library p {
+  margin: 4px 0 0;
+}
+.links {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+.links a {
+  gap: 4px;
+}
