@@ -14,6 +14,7 @@ import {
   Timer,
   Printer,
 } from "lucide-react";
+import Metrics from "./Metrics";
 import { files, quotes, resume, urls } from "./data";
 const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
@@ -406,7 +407,8 @@ function App() {
       <main>
         <Work />
         <section id="data">
-          <div className="wrap split">
+          <Metrics />
+          <div className="wrap split" id="reviews">
             <div>
               <small>02 / Open-source datasets</small>
               <h2>

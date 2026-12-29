@@ -590,3 +590,51 @@ footer details img {
     padding: 11px;
   }
 }
+.metrics {
+  margin-bottom: 72px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.chart-scroll {
+  overflow-x: auto;
+}
+.chart-wide {
+  min-width: 680px;
+}
+.refs {
+  list-style: none;
+  padding: 0;
+  font-size: 15px;
+}
+.refs li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  padding: 12px 0;
+  border-top: var(--line);
+}
+.refs span {
+  display: grid;
+  gap: 4px;
+  color: #c5c4c9;
+}
+.refs a {
+  display: inline;
+  text-decoration: underline;
+}
+.refs em {
+  font-style: normal;
+}
+@media (max-width: 767px) {
+  .refs li {
+    grid-template-columns: 1fr;
+  }
+}
+#data .refs strong {
+  margin: 0;
+  font-size: 15px;
+}
