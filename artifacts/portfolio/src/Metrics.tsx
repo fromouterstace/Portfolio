@@ -14,6 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { trackEvent } from "./lib/analytics";
 import { metricSets } from "./metrics-data";
 
 const red = "hsl(5 100% 63%)";
@@ -60,7 +61,11 @@ export default function Metrics() {
             key={s.id}
             className={i === active ? "btn hot" : "btn"}
             aria-pressed={i === active}
-            onClick={() => setActive(i)}
+            onClick={() => {
+              if (i !== active)
+                trackEvent("metrics_view_selected", { view: s.id });
+              setActive(i);
+            }}
           >
             {s.tab}
           </button>
@@ -136,6 +141,12 @@ export default function Metrics() {
                   <a
                     key={c.text}
                     href={c.url}
+                    onClick={() =>
+                      trackEvent("metric_reference_clicked", {
+                        view: set.id,
+                        metric: row.label,
+                      })
+                    }
                     {...(c.url.startsWith("#")
                       ? {}
                       : { target: "_blank", rel: "noreferrer" })}

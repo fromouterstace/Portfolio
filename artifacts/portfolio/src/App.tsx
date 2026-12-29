@@ -15,6 +15,7 @@ import {
   Printer,
 } from "lucide-react";
 import Metrics from "./Metrics";
+import { trackEvent } from "./lib/analytics";
 import { files, quotes, resume, urls } from "./data";
 const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
@@ -133,14 +134,24 @@ function Hero() {
               <a
                 key={n}
                 href={"#" + (n === "Datasets" ? "data" : n.toLowerCase())}
-                onClick={() => set(false)}
+                onClick={() => {
+                  trackEvent("nav_clicked", { section: n.toLowerCase() });
+                  set(false);
+                }}
                 data-testid={"link-" + n}
               >
                 {n}
               </a>
             ))}
           </nav>
-          <a className="btn" href="#contact" onClick={() => set(false)}>
+          <a
+            className="btn"
+            href="#contact"
+            onClick={() => {
+              trackEvent("cta_clicked", { cta: "get_in_touch" });
+              set(false);
+            }}
+          >
             Get in touch <ArrowUpRight size={18} />
           </a>
           <button
@@ -165,14 +176,31 @@ function Hero() {
             </div>
             <p>
               A portfolio inspired by <s>moonshots</s> open-source{" "}
-              <a href="#data">datasets</a>
+              <a
+                href="#data"
+                onClick={() => trackEvent("cta_clicked", { cta: "datasets" })}
+              >
+                datasets
+              </a>
               <b>.</b>
             </p>
             <div className="actions">
-              <a className="btn hot" href="#work">
+              <a
+                className="btn hot"
+                href="#work"
+                onClick={() =>
+                  trackEvent("cta_clicked", { cta: "explore_work" })
+                }
+              >
                 Explore my work <ArrowDown size={18} />
               </a>
-              <a className="btn" href="#resume">
+              <a
+                className="btn"
+                href="#resume"
+                onClick={() =>
+                  trackEvent("cta_clicked", { cta: "view_resume" })
+                }
+              >
                 <FileText size={17} />
                 View resume
               </a>
@@ -198,7 +226,17 @@ function Hero() {
 }
 function Out({ url, children }: { url: string; children: ReactNode }) {
   return (
-    <a href={url} target="_blank" rel="noreferrer">
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      onClick={() =>
+        trackEvent("outbound_link_clicked", {
+          link: String(children),
+          domain: new URL(url).hostname,
+        })
+      }
+    >
       {children}
       <ArrowUpRight size={17} />
     </a>
@@ -214,7 +252,12 @@ function Project({
   media: ReactNode;
 }) {
   return (
-    <details>
+    <details
+      onToggle={(e) => {
+        if (e.currentTarget.open)
+          trackEvent("project_opened", { project: title });
+      }}
+    >
       <summary>
         {title}
         <Plus />
@@ -435,6 +478,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                   data-testid={"review-" + n}
+                  onClick={() => trackEvent("review_opened", { review: n })}
                 >
                   0{n} / Redacted performance review <ArrowUpRight />
                 </a>
@@ -449,7 +493,13 @@ function App() {
             <b />
           </h2>
           {quotes.map(([id, name, role, text]) => (
-            <details key={id}>
+            <details
+              key={id}
+              onToggle={(e) => {
+                if (e.currentTarget.open)
+                  trackEvent("testimonial_opened", { person: name });
+              }}
+            >
               <summary data-testid={"quote-" + id}>
                 <img loading="lazy" src={img(id)} alt="" />
                 <span>
@@ -475,12 +525,22 @@ function App() {
               startup to leadership at a Series B. Next up? Mission-passion fit
               at a Series Me.
             </p>
-            <details>
+            <details
+              onToggle={(e) => {
+                if (e.currentTarget.open) trackEvent("resume_expanded");
+              }}
+            >
               <summary>
                 Experience, skills & education <Plus />
               </summary>
               <div>
-                <button className="btn" onClick={() => window.print()}>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    trackEvent("resume_printed");
+                    window.print();
+                  }}
+                >
                   <Printer size={18} />
                   Print / Save as PDF
                 </button>
@@ -515,6 +575,9 @@ function App() {
                 <a
                   className="btn hot"
                   href="https://www.linkedin.com/in/stacy-bradford/"
+                  onClick={() =>
+                    trackEvent("contact_clicked", { method: "linkedin" })
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -523,6 +586,9 @@ function App() {
                 <a
                   className="btn"
                   href="https://tally.so/embed/mOgZDR?alignLeft=1"
+                  onClick={() =>
+                    trackEvent("contact_clicked", { method: "comment_form" })
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >
