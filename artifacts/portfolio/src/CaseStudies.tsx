@@ -97,9 +97,14 @@ export default function CaseStudies() {
             </p>
 
             <p>
-              I took over a burned-out US and EMEA sales team during a
-              leadership gap. In my first full quarter it closed 21% of its
-              opportunities. In my second, it closed 47.6%.
+              Leading any team in a period of burnout is challenging. Leading
+              any team during a period of leadership gap is also challenging;
+              but leading the Indiegogo Hardware and Sales team during COVID{" "}
+              <i>and then</i> a reduction in force? Now that’s hardcore.
+            </p>
+            <p>
+              Something I’m very proud to say I learned a lot about myself while
+              rising to the occasion.
             </p>
           </div>
           <div>
