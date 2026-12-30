@@ -680,6 +680,26 @@ function App() {
                 </a>
                 <a
                   className="btn"
+                  href="mailto:stacydbradford@gmail.com"
+                  onClick={() =>
+                    trackEvent("contact_clicked", { method: "email" })
+                  }
+                >
+                  Email
+                </a>
+                <a
+                  className="btn"
+                  href="https://github.com/fromouterstace"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_clicked", { method: "github" })
+                  }
+                >
+                  GitHub <ArrowUpRight size={17} />
+                </a>
+                <a
+                  className="btn"
                   href="https://tally.so/embed/mOgZDR?alignLeft=1"
                   onClick={() =>
                     trackEvent("contact_clicked", { method: "comment_form" })

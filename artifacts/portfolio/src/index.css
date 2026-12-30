@@ -718,3 +718,6 @@ footer details img {
     margin-top: 28px;
   }
 }
+footer .actions {
+  flex-wrap: wrap;
+}
