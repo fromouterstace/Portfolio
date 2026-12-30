@@ -678,7 +678,7 @@ function App() {
             <div>
               <small>08 / Contact</small>
               <h2>
-                Get in touch
+                Beam me up
                 <b />
               </h2>
               <p>

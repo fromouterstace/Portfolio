@@ -389,6 +389,9 @@ footer img {
   filter: invert(1);
   mix-blend-mode: screen;
 }
+footer .contactArt img {
+  width: 290px;
+}
 footer details {
   margin-top: 48px;
   font-size: 15px;
