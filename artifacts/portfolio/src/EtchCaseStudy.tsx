@@ -232,36 +232,6 @@ export default function EtchCaseStudy() {
           ))}
         </div>
 
-        <h3>Status at the January 2026 review</h3>
-        <p>
-          Etch was still in development, not yet in daily use. The plan was a
-          small internal pilot with purchasing, sales, and operations before any
-          public launch.
-        </p>
-        <div className="etch-status">
-          <article>
-            <h4>Shown working in demos</h4>
-            <ul>
-              <li>
-                Invoice and packing-list reading above 90% confidence, with a
-                person checking the results
-              </li>
-              <li>Order tracking from supplier to warehouse</li>
-              <li>Slab IDs, locations, and stock by site</li>
-              <li>Quote builder and payments dashboard</li>
-            </ul>
-          </article>
-          <article>
-            <h4>Designed or still to finish</h4>
-            <ul>
-              <li>Reading documents from every supplier</li>
-              <li>Including freight and tariffs in the price</li>
-              <li>Slab scanning and container building</li>
-              <li>Customer inventory page with an AI assistant</li>
-            </ul>
-          </article>
-        </div>
-
         <blockquote className="etch-takeaway">
           The owner and sales rep wanted faster quotes. Purchasing and inventory
           showed why those quotes could not be trusted yet. Etch had to solve
