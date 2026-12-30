@@ -10,7 +10,7 @@ import {
 
 const repository = { full_name: "fromouterstace/FromOuterStace" };
 
-test("alerts failed workflow runs and skips successful runs", () => {
+test("formats failed and successful workflow run summaries", () => {
   const failed = buildGitHubAlert("workflow_run", {
     repository,
     workflow_run: {
@@ -35,13 +35,41 @@ test("alerts failed workflow runs and skips successful runs", () => {
   assert.match(failed, /Trigger: push/);
   assert.match(failed, /Commit: abcdef123456/);
   assert.match(failed, /Started \(UTC\): 2026-12-29T19:50:00\.000Z/);
-  assert.equal(
-    buildGitHubAlert("workflow_run", {
-      repository,
-      workflow_run: { conclusion: "success" },
-    }),
-    null,
-  );
+
+  const success = buildGitHubAlert("workflow_run", {
+    repository,
+    workflow_run: {
+      conclusion: "success",
+      name: "Typecheck",
+      head_branch: "main",
+      run_number: 43,
+    },
+  });
+  assert.match(success, /GitHub Actions run succeeded · INFO/);
+  assert.match(success, /Conclusion: success/);
+  assert.match(success, /Run number: #43/);
+});
+
+test("posts completed runs with other conclusions as notice or high severity", () => {
+  const cancelled = buildGitHubAlert("workflow_run", {
+    repository,
+    workflow_run: {
+      conclusion: "cancelled",
+      name: "Deploy",
+      head_branch: "main",
+    },
+  });
+  assert.match(cancelled, /ended with cancelled · NOTICE/);
+
+  const timedOut = buildGitHubAlert("workflow_run", {
+    repository,
+    workflow_run: {
+      conclusion: "timed_out",
+      name: "Deploy",
+      head_branch: "main",
+    },
+  });
+  assert.match(timedOut, /ended with timed_out · HIGH/);
 });
 
 test("alerts Dependabot pull requests without including arbitrary PR body text", () => {
@@ -113,7 +141,7 @@ test("alerts edits to workflow definitions but not other file changes", () => {
   );
 });
 
-test("sends only formatted alert fields and disables Discord mentions", async () => {
+test("sends successful run summaries and disables Discord mentions", async () => {
   const root = await mkdtemp(join(tmpdir(), "github-alert-"));
   try {
     const eventPath = join(root, "event.json");
@@ -122,9 +150,10 @@ test("sends only formatted alert fields and disables Discord mentions", async ()
       JSON.stringify({
         repository,
         workflow_run: {
-          conclusion: "failure",
+          conclusion: "success",
           name: "CI",
           head_branch: "main",
+          run_number: 99,
           html_url:
             "https://github.com/fromouterstace/FromOuterStace/actions/runs/99",
           private_payload: "must not escape",
@@ -143,7 +172,9 @@ test("sends only formatted alert fields and disables Discord mentions", async ()
     });
     assert.deepEqual(result, { sent: true });
     assert.equal(sentPayload.allowed_mentions.parse.length, 0);
-    assert.match(sentPayload.content, /Conclusion: failure/);
+    assert.match(sentPayload.content, /GitHub Actions run succeeded · INFO/);
+    assert.match(sentPayload.content, /Conclusion: success/);
+    assert.match(sentPayload.content, /Run number: #99/);
     assert.doesNotMatch(sentPayload.content, /must not escape/);
   } finally {
     await rm(root, { recursive: true, force: true });

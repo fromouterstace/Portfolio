@@ -47,6 +47,18 @@ function safeCommit(value) {
     : undefined;
 }
 
+function workflowSeverity(conclusion) {
+  if (conclusion === "success") return "INFO";
+  if (
+    ["failure", "timed_out", "startup_failure", "action_required"].includes(
+      conclusion,
+    )
+  ) {
+    return "HIGH";
+  }
+  return "NOTICE";
+}
+
 function formatAlert(lines) {
   return lines.filter(Boolean).join("\n").slice(0, 1_700);
 }
@@ -54,7 +66,7 @@ function formatAlert(lines) {
 function workflowRunAlert(event, repository) {
   const run = event?.workflow_run;
   const conclusion = safeText(run?.conclusion, 32);
-  if (!run || conclusion === "success" || conclusion === "unknown") return null;
+  if (!run) return null;
 
   const url = safeGitHubUrl(run.html_url);
   const runNumber = optionalText(run.run_number, 20);
@@ -63,10 +75,13 @@ function workflowRunAlert(event, repository) {
   const commit = safeCommit(run.head_sha);
   const startedAt = safeTimestamp(run.created_at);
   const updatedAt = safeTimestamp(run.updated_at);
-  const title =
-    conclusion === "failure"
-      ? "GitHub Actions run failed · HIGH"
-      : `GitHub Actions run ended with ${conclusion} · HIGH`;
+  const outcome =
+    conclusion === "success"
+      ? "succeeded"
+      : conclusion === "failure"
+        ? "failed"
+        : `ended with ${conclusion}`;
+  const title = `GitHub Actions run ${outcome} · ${workflowSeverity(conclusion)}`;
   return formatAlert([
     title,
     `Repository: ${repository}`,

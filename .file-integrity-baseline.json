@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T03:57:57.133Z",
+  "createdAt": "2026-12-30T04:01:09.156Z",
   "entries": {
     ".github/workflows/github-alerts.yml": {
       "sha256": "767df63e21df1b6a17f9a498bae95ddc7e2ca9a67135d1493a97ecb9fe0d8e75",
@@ -891,11 +891,11 @@
       "mode": 420
     },
     "scripts/github-event-alert.mjs": {
-      "sha256": "146aaa771197d1e64885a904405218c63a0e5c462964ae56acc8b7fd6e49b5d0",
+      "sha256": "c1e7a62ec3c66770e387081dd219610c08dd539547857e6ca5f3ef2d14d90e91",
       "mode": 420
     },
     "scripts/github-event-alert.test.mjs": {
-      "sha256": "3626beef3127432df13b44870431682d71be710f08e2d30044af0009cb75b833",
+      "sha256": "5e6e73b29b524919656ce6e194939c52dbad0ce515f6a43dd6834cedea3f606f",
       "mode": 420
     },
     "scripts/package.json": {
@@ -907,7 +907,7 @@
       "mode": 420
     },
     "scripts/SECURITY-ALERTS.md": {
-      "sha256": "f40a27c8781d78afbba2905a2a1f4bf0ea20febb426ff77877a727895ab5211c",
+      "sha256": "11df7ea5081f4850a2ab77a9e71f45b3eb01dc348a90590f3f4af9c8c4c06e3a",
       "mode": 420
     },
     "scripts/src/hello.ts": {
@@ -927,5 +927,5 @@
       "mode": 420
     }
   },
-  "signature": "21cbb08ac0fb9f5ba63fe7cfa603e287565923c9dc14759bbc58fd5473cef577"
+  "signature": "5796f5d430731d69f49f9305219dbc1c0b88c73aab2ff13f312e853f262650fc"
 }

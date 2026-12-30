@@ -28,18 +28,21 @@ static-site 5xx or browser events.
 
 ## GitHub alerts
 
-The workflow in `.github/workflows/github-alerts.yml` sends non-successful
-completed GitHub Actions runs, new or updated Dependabot pull requests, and
-edits to workflow definitions to `DISCORD_GITHUB_WEBHOOK`. It intentionally
-does not send successful routine runs.
+The workflow in `.github/workflows/github-alerts.yml` sends every completed
+GitHub Actions run, including successful runs, plus new or updated Dependabot
+pull requests and edits to workflow definitions to `DISCORD_GITHUB_WEBHOOK`.
+Successful runs are marked `INFO`; failures and selected action-required
+outcomes are marked `HIGH`; other conclusions use `NOTICE`. This produces more
+Discord messages when a repository runs many workflows. The alert workflow
+excludes its own run to prevent a notification loop.
 
-Failure alerts include the workflow, conclusion, branch, trigger, run number,
-attempt, run ID, commit, timestamps, and GitHub run URL when provided. Dependabot
-alerts include the action, PR number, title, source and base branches, author,
-draft state, update time, and PR URL. Workflow-definition alerts include the
-changed paths (up to eight), total count, commit count, head commit, timestamp,
-and compare URL when available. Event-provided free text is sanitized and PR
-bodies are not forwarded.
+Run alerts include the workflow, conclusion, branch, trigger, run number,
+attempt, run ID, commit, timestamps, and GitHub run URL when provided.
+Dependabot alerts include the action, PR number, title, source and base
+branches, author, draft state, update time, and PR URL. Workflow-definition
+alerts include the changed paths (up to eight), total count, commit count, head
+commit, timestamp, and compare URL when available. Event-provided free text is
+sanitized and PR bodies are not forwarded.
 
 For delivery, add a GitHub Actions repository secret named
 `DISCORD_GITHUB_WEBHOOK` in **Settings → Secrets and variables → Actions**. Use
