@@ -132,7 +132,7 @@ export default function EtchCaseStudy() {
             <p>
               Knowing that I've been mentored by a founding member of{" "}
               <a
-                href="https://salesforce.com"
+                href="https://salesforce.com/"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() =>
@@ -150,7 +150,8 @@ export default function EtchCaseStudy() {
               they would all be different. I say that because every organization
               within the natural stone industry uses a different set of
               internal identifiers for record keeping. Taxonomical islandry the
-              industry is, but with etchID - it doesn't have to be.
+              industry is, but with etchIDs - it doesn't have to be. Just like
+              the problems described below.
             </p>
           </div>
 
