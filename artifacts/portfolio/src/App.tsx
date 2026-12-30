@@ -22,6 +22,7 @@ import {
   DollarSign,
   Printer,
 } from "lucide-react";
+import posthog from "posthog-js";
 import Library from "./Library";
 import CaseStudies from "./CaseStudies";
 import { trackEvent } from "./lib/analytics";
@@ -710,12 +711,16 @@ function App() {
             Don’t take my word for it
             <b />
           </h2>
-          {quotes.map(([id, name, role, text, highlight]) => (
+          {quotes.map(([id, name, role, text, highlight], index) => (
             <details
               key={id}
               onToggle={(e) => {
                 if (e.currentTarget.open)
-                  trackEvent("testimonial_opened", { person: name });
+                  trackEvent(
+                    "testimonial_opened",
+                    { person: name },
+                    { testimonial_position: index + 1 },
+                  );
               }}
             >
               <summary data-testid={"quote-" + id}>
@@ -757,6 +762,8 @@ function App() {
                   className="btn"
                   onClick={() => {
                     trackEvent("resume_printed");
+                    if (posthog.__loaded)
+                      posthog.logger.info("resume print requested");
                     window.print();
                   }}
                 >
