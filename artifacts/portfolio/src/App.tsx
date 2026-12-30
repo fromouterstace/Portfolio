@@ -347,15 +347,13 @@ function Shipped() {
       </article>
 
       <article className="product">
-        <small>In the workshop</small>
-        <h3>Suizy</h3>
-        <p>
-          A meeting assistant meant to turn conversations into structured,
-          actionable knowledge, starting with one command in Google Chat:
-          “@Suizy join.” Early days: the architecture comes first.
-        </p>
+        <small>Side project</small>
+        <h3>Japanese Baseball Translator</h3>
+        <p>A translator app for Japanese baseball.</p>
         <div className="links">
-          <Out url="https://github.com/fromouterstace/suizy">Suizy code</Out>
+          <Out url="https://replit.com/@fromouterstace/Japanese-Baseball-Translator">
+            View on Replit
+          </Out>
           <Out url="https://github.com/fromouterstace">All of my GitHub</Out>
         </div>
       </article>
