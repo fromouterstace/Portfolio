@@ -1,1 +1,2 @@
 - [Integrity baseline trust](integrity-baseline-trust.md) — shared environment values may be stored in `.replit`; use a Replit Secret to sign file-integrity baselines.
+- [Playwright on Replit Nix](playwright-replit.md) — Chromium needs system runtime libraries in the Replit environment; downloading the browser alone is not enough.

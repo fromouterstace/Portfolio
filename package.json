@@ -2,21 +2,32 @@
   "name": "workspace",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@10.34.7",
   "scripts": {
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "typecheck:libs": "tsc --build",
-    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck && pnpm run typecheck:tests",
+    "typecheck:tests": "tsc -p tsconfig.tests.json",
     "monitor:baseline": "node scripts/file-integrity-monitor.mjs --baseline",
     "monitor:files": "node scripts/file-integrity-monitor.mjs",
     "test:integrity": "node --test scripts/file-integrity-monitor.test.mjs",
-    "test:security-alerts": "node --test scripts/github-event-alert.test.mjs && pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/lib/discord-alerts.test.ts ../artifacts/api-server/src/lib/security-monitor.test.ts"
+    "test:security-alerts": "node --test scripts/github-event-alert.test.mjs && pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/lib/discord-alerts.test.ts ../artifacts/api-server/src/lib/security-monitor.test.ts",
+    "test:unit": "pnpm run test:integrity && pnpm run test:security-alerts",
+    "test:smoke": "pnpm run build:production && pnpm exec playwright test",
+    "test": "pnpm run test:unit && pnpm run test:smoke",
+    "build:production": "pnpm run build:api && pnpm run build:portfolio && pnpm run build:mockup",
+    "build:api": "pnpm --filter @workspace/api-server run build",
+    "build:portfolio": "PORT=21113 BASE_PATH=/ pnpm --filter @workspace/portfolio run build",
+    "build:mockup": "PORT=8081 BASE_PATH=/__mockup pnpm --filter @workspace/mockup-sandbox run build"
   },
   "private": true,
   "dependencies": {
     "@replit/connectors-sdk": "^0.7.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "catalog:",
     "prettier": "^3.10.1",
     "typescript": "~5.9.3"
   }
