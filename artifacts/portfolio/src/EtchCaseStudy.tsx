@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { trackEvent } from "./lib/analytics";
 
 const etchPreview = import.meta.env.BASE_URL + "images/etch-social-share.png";
+const etchIdJourney = import.meta.env.BASE_URL + "images/etch-id-journey.png";
 
 const researchFindings = [
   {
@@ -125,7 +126,7 @@ export default function EtchCaseStudy() {
           Work began May 2025 · Status as of January 2026
         </p>
 
-        <div className="split etch-intro">
+        <div className="etch-intro">
           <div>
             <h3>One record for every slab of stone</h3>
             <p>
@@ -140,16 +141,12 @@ export default function EtchCaseStudy() {
             </p>
           </div>
 
-          <aside className="etch-id-card">
-            <small>One ID grows with the stone</small>
-            <code>126.3.TXCQTETAJPOL.3.6</code>
-            <ul>
-              <li>Order 126.3.TXC: the first 2026 order, three crates</li>
-              <li>QTETAJPOL: polished Taj Mahal quartzite</li>
-              <li>.3: the third bundle in the order</li>
-              <li>.6: the sixth slab in that bundle</li>
-            </ul>
-          </aside>
+          <figure className="etch-id-visual">
+            <img
+              src={etchIdJourney}
+              alt="Diagram showing how one stone ID connects its order, stone, bundle, and slab"
+            />
+          </figure>
         </div>
 
         <div className="etch-metrics" aria-label="Reported process baseline">
