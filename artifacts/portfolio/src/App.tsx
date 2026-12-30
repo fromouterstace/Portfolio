@@ -724,8 +724,8 @@ function App() {
             <div className="contactArt" style={{ marginInline: "auto" }}>
               <img
                 loading="lazy"
-                src={img("nigel-solo-line-drawing")}
-                alt="Nigel, feline co-founder"
+                src={img("ufo-line-drawing")}
+                alt="Line drawing of a UFO"
               />
             </div>
           </div>

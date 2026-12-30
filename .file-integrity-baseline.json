@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T06:20:06.977Z",
+  "createdAt": "2026-12-30T06:29:13.730Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -490,6 +490,10 @@
       "sha256": "d18a92a079cf6953d1c852265548448ffd08aa462d770301cbf58f60a4ce7a96",
       "mode": 420
     },
+    "artifacts/portfolio/public/images/ufo-line-drawing.webp": {
+      "sha256": "e1141afcc52ddb3d24b246939dbdacd4545d1d9310aed839ec84deda8021e36b",
+      "mode": 420
+    },
     "artifacts/portfolio/public/robots.txt": {
       "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
       "mode": 420
@@ -499,7 +503,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/App.tsx": {
-      "sha256": "f6328a92b8c945a94df530919485a0a4cc619b76f1d03552ff935a689947df23",
+      "sha256": "99c028b95fe8b1fcf5e992c1c7c52b03817b928a636e58c284f9efa843125c9b",
       "mode": 420
     },
     "artifacts/portfolio/src/Bars.tsx": {
@@ -947,5 +951,5 @@
       "mode": 420
     }
   },
-  "signature": "e4c3e17b838f5f2770c901813bde9e3ff33c207d57bb39757fac82097f46c0c7"
+  "signature": "692775f7b7c13bb56c7d98ea44e5410c06374eec29d6cc3c1a341f994c9bb816"
 }
