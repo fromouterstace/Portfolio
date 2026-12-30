@@ -17,7 +17,7 @@ import {
 import { trackEvent } from "./lib/analytics";
 import { metricSets } from "./metrics-data";
 
-const red = "hsl(5 100% 63%)";
+const red = "#ff0000";
 const ivory = "#f4f2ea";
 const short = (label: string) =>
   label.length > 24 ? label.slice(0, 23).trimEnd() + "…" : label;

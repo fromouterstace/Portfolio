@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T04:04:53.383Z",
+  "createdAt": "2026-12-30T05:07:32.823Z",
   "entries": {
     ".github/workflows/github-alerts.yml": {
       "sha256": "9617daea3c5b106febc1f893b3156581fee41ae9b6ab9a426a6f1dc87e315f1d",
@@ -371,7 +371,7 @@
       "mode": 420
     },
     "artifacts/portfolio/public/favicon.svg": {
-      "sha256": "d1f065c890d5569a0214a6a162370c45f5da692752f768f66864c320fcead954",
+      "sha256": "24cbd44ad0424da9454350e4690578c0329acb374fe0f6a607c0afda061c4535",
       "mode": 420
     },
     "artifacts/portfolio/public/images/ces-2023.webp": {
@@ -735,7 +735,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/index.css": {
-      "sha256": "0b6b5f3e3d87e448cfb77f07e63be2a492ab341dcbde6e0edf26bf05c9a153a3",
+      "sha256": "383b965b3c04d4e2a06408523d5276340268d2ad6f99043359a003ebdce0fc66",
       "mode": 420
     },
     "artifacts/portfolio/src/lib/analytics.ts": {
@@ -763,11 +763,11 @@
       "mode": 420
     },
     "artifacts/portfolio/src/Metrics.tsx": {
-      "sha256": "1a878962521c2559bd689dd6fc525aee981b09c066ea9fc270504abc8c737e01",
+      "sha256": "de8b27ee80dc9a691ba0023fbe04f353c04b127140072763105e7883786b9e02",
       "mode": 420
     },
     "artifacts/portfolio/src/pages/not-found.tsx": {
-      "sha256": "6aaea7a7125024440020566f3a14fde4f65149b1fd21f68c6a437b193e88c642",
+      "sha256": "e710e307a09c1c387bab01016541f358d64f8610e0495a3c80074c55ce87125d",
       "mode": 420
     },
     "artifacts/portfolio/tsconfig.json": {
@@ -927,5 +927,5 @@
       "mode": 420
     }
   },
-  "signature": "dfb0c2321b015768fb38c129cc98e9baebe593a70665d11f080c1157cb5bb9bb"
+  "signature": "7b3b31b9f64f095b11cb646f8aa6d042053c54fd128fa4eb62e9961e1f25ba2c"
 }
