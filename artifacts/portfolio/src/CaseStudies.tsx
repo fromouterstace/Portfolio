@@ -103,7 +103,7 @@ export default function CaseStudies() {
           <div>
             <img loading="lazy" src={logo} alt="Indiegogo logo" />
             <p className="meta">
-              Stacy Bradford, Interim Director at Indiegogo
+              Stacy Bradford, Interim Director of Hardware and Sales at Indiegogo
               <br />
               December 2021 to September 2022
             </p>
