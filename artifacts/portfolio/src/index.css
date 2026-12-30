@@ -234,6 +234,8 @@ details[open] > div {
   height: 27px;
 }
 .stat strong a {
+  display: block;
+  margin-inline: auto;
   color: inherit;
   text-decoration: none;
 }
