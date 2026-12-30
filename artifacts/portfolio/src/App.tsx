@@ -200,7 +200,7 @@ function Hero() {
               <b />
             </h1>
             <div className="roles">
-              Growth Hacker<b>.</b> GTM Specialist<b>.</b> Closer<b>.</b>
+              GTM Specialist with AI savvy<b>.</b> Impact Driver<b>.</b> Closer<b>.</b>
             </div>
             <p>
               A portfolio inspired by <s>moonshots</s> open-source{" "}
