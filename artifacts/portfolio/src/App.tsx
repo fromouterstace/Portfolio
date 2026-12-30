@@ -35,7 +35,7 @@ const stats = [
     icon: Rocket,
     value: "$75M+",
     label: "raised by creators",
-    note: "On Indiegogo, using playbooks I tailored, tested and scaled",
+    note: "On Indiegogo",
   },
   { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
   {
@@ -46,10 +46,8 @@ const stats = [
   },
   {
     icon: Layers,
-    value: "4",
-    unit: "teams",
-    label: "one GTM motion",
-    note: "Worked across sales, marketing, business intelligence and sales enablement",
+    value: "4+",
+    label: "Generalist with cross-functional teams skillset",
   },
 ];
 function Sky() {
