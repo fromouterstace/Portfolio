@@ -39,9 +39,14 @@ const productFlow = [
       "Upload any document, whether from Customs or issued to clients. Claude Vision reads it with 95%+ accuracy and turns it into structured data for a human in the middle to confirm ahead of entry.",
   },
   {
-    title: "Track the shipment",
-    detail:
-      "Move orders through approval, sea, port, customs, and the road to the warehouse.",
+    title: "Quality Control Measures",
+    detail: (
+      <>
+        Features like Movement Memos allow teams to know <i>exactly</i> where
+        each and every slab is in real time, when it was moved last, and by
+        whom.
+      </>
+    ),
   },
   {
     title: "Place each slab",
