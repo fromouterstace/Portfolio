@@ -126,7 +126,7 @@ export default function EtchCaseStudy() {
           Work began May 2025 · Status as of January 2026
         </p>
 
-        <div className="etch-intro">
+        <div className="split etch-intro">
           <div>
             <h3>One record for every slab of stone</h3>
             <p>

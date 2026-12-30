@@ -756,6 +756,8 @@ footer .actions {
   color: #c5c4c9;
 }
 .etch-intro {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
   margin-bottom: 32px;
 }
 .etch-intro > div {
@@ -779,7 +781,7 @@ footer .actions {
   margin: 6px 0;
 }
 .etch-id-visual {
-  margin: 24px 0 0;
+  margin: 0;
 }
 .etch-id-visual img {
   width: 100%;
@@ -906,6 +908,9 @@ footer .actions {
   }
   .case-etch > summary img {
     width: 76px;
+  }
+  .etch-id-visual {
+    margin-top: 24px;
   }
   .case summary span {
     flex: 1;
