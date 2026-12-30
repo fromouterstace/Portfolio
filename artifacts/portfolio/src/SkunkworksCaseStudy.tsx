@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import Bars, { type Bar } from "./Bars";
 import { trackEvent } from "./lib/analytics";
 
-const mascot = import.meta.env.BASE_URL + "images/skunkworks.webp";
+const mascot = import.meta.env.BASE_URL + "images/skunkworks-mascot.webp";
 const source =
   "https://www.lockheedmartin.com/en-us/news/features/history/skunk-works.html";
 
