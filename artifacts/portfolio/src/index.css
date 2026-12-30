@@ -155,6 +155,22 @@ h2 b {
   letter-spacing: -0.045em;
   margin: 34px 0 10px;
 }
+.role-entry {
+  display: inline-block;
+  margin-right: 0.28em;
+  white-space: nowrap;
+  animation: role-arrive 0.45s ease both;
+}
+@keyframes role-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .hero p {
   font-size: min(1.41vw, 21px);
 }

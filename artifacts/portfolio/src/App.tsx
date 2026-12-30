@@ -1,4 +1,11 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -30,6 +37,22 @@ const nav = [
   "Testimonials",
   "Resume",
 ];
+const roleDescriptors = [
+  "Colleague",
+  "GTM Geek",
+  "Impact Driver",
+  "Generalist",
+  "Growth Hacker",
+  "Closer",
+];
+const shuffleDescriptors = (values: string[]) => {
+  const shuffled = [...values];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   {
@@ -48,6 +71,66 @@ const stats = [
   { icon: Percent, value: "39%", label: "Individual win rate" },
   { icon: DollarSign, value: "$168K", label: "Average contract value" },
 ];
+function RotatingDescriptors() {
+  const initialRotation = {
+    current: roleDescriptors.slice(0, 3),
+    remaining: roleDescriptors.slice(3),
+    cycle: 0,
+  };
+  const [rotation, setRotation] = useState({
+    ...initialRotation,
+  });
+  const rotationRef = useRef(initialRotation);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer = 0;
+    const scheduleNext = () => {
+      timer = window.setTimeout(() => {
+        const previous = rotationRef.current;
+        let current: string[];
+        let remaining: string[];
+        if (previous.remaining.length >= 3) {
+          current = previous.remaining.slice(0, 3);
+          remaining = previous.remaining.slice(3);
+        } else {
+          let shuffled = shuffleDescriptors(roleDescriptors);
+          while (
+            [...shuffled.slice(0, 3)].sort().join("|") ===
+            [...previous.current].sort().join("|")
+          ) {
+            shuffled = shuffleDescriptors(roleDescriptors);
+          }
+          current = shuffled.slice(0, 3);
+          remaining = shuffled.slice(3);
+        }
+        const next = { current, remaining, cycle: previous.cycle + 1 };
+        rotationRef.current = next;
+        setRotation(next);
+        scheduleNext();
+      }, 3500 + Math.random() * 3500);
+    };
+
+    scheduleNext();
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="roles" aria-label={roleDescriptors.join(", ")} aria-live="off">
+      {rotation.current.map((descriptor, index) => (
+        <span
+          className="role-entry"
+          key={`${rotation.cycle}-${index}-${descriptor}`}
+          style={{ animationDelay: `${index * 70}ms` }}
+        >
+          {descriptor}
+          <b>.</b>
+        </span>
+      ))}
+    </div>
+  );
+}
 function Sky() {
   return (
     <svg
@@ -199,9 +282,7 @@ function Hero() {
               Bradford
               <b />
             </h1>
-            <div className="roles">
-              GTM Specialist with an innate grit and builder&apos;s mindset.
-            </div>
+            <RotatingDescriptors />
             <p>
               A portfolio inspired by <s>moonshots</s> open-source{" "}
               <a
