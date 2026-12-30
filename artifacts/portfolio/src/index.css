@@ -159,6 +159,9 @@ h2 b {
   display: inline-block;
   margin-right: 0.56em;
   white-space: nowrap;
+}
+.role-text {
+  display: inline-block;
   animation: role-arrive 0.45s ease both;
 }
 @keyframes role-arrive {

@@ -65,34 +65,25 @@ const stats = [
   { icon: DollarSign, value: "$168K", label: "Average contract value" },
 ];
 function RotatingDescriptors() {
-  const initialRotation = {
-    current: ["Closer", "Impact Driver", "GTM Geek"],
-    cycle: 0,
-    changedIndex: null as number | null,
-  };
-  const [rotation, setRotation] = useState(initialRotation);
-  const rotationRef = useRef(initialRotation);
+  const initialDescriptors = ["Closer", "Impact Driver", "GTM Geek"];
+  const [descriptors, setDescriptors] = useState(initialDescriptors);
+  const descriptorsRef = useRef(initialDescriptors);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let timer = 0;
     const rotateOneDescriptor = () => {
-      const previous = rotationRef.current;
-      const changedIndex = Math.floor(Math.random() * previous.current.length);
+      const previous = descriptorsRef.current;
+      const changedIndex = Math.floor(Math.random() * previous.length);
       const available = roleDescriptors.filter(
-        (descriptor) => !previous.current.includes(descriptor),
+        (descriptor) => !previous.includes(descriptor),
       );
       const replacement = available[Math.floor(Math.random() * available.length)];
-      const current = [...previous.current];
+      const current = [...previous];
       current[changedIndex] = replacement;
-      const next = {
-        current,
-        cycle: previous.cycle + 1,
-        changedIndex,
-      };
-      rotationRef.current = next;
-      setRotation(next);
+      descriptorsRef.current = current;
+      setDescriptors(current);
       timer = window.setTimeout(
         rotateOneDescriptor,
         5000 + Math.random() * 2000,
@@ -112,16 +103,11 @@ function RotatingDescriptors() {
       aria-label={roleDescriptors.join(", ")}
       aria-live="off"
     >
-      {rotation.current.map((descriptor, index) => (
-        <span
-          className="role-entry"
-          key={
-            rotation.changedIndex === index
-              ? `${rotation.cycle}-${index}-${descriptor}`
-              : `${index}-${descriptor}`
-          }
-        >
-          {descriptor}
+      {descriptors.map((descriptor, index) => (
+        <span className="role-entry" key={index}>
+          <span className="role-text" key={descriptor}>
+            {descriptor}
+          </span>
           <b>.</b>
         </span>
       ))}
