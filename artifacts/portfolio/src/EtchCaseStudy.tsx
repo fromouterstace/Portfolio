@@ -181,6 +181,11 @@ export default function EtchCaseStudy() {
           </article>
         </div>
 
+        <blockquote className="etch-takeaway">
+          That translates into an average of 2+ weeks per year etch saves each
+          individual Procurement and Sales team members in annual time savings.
+        </blockquote>
+
         <h3>Four people, four versions of the same problem</h3>
         <div className="etch-stakeholders">
           {researchFindings.map((finding) => (
@@ -231,11 +236,6 @@ export default function EtchCaseStudy() {
             </article>
           ))}
         </div>
-
-        <blockquote className="etch-takeaway">
-          That translates into an average of 2+ weeks per year etch saves each
-          individual Procurement and Sales team members in annual time savings.
-        </blockquote>
 
         <p className="meta">
           Based on recorded team calls, mostly from May 2025 through January
