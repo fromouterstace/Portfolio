@@ -133,7 +133,7 @@ export default function EtchCaseStudy() {
               The company imports natural stone, stores it across several sites,
               and sells it slab by slab. Orders, costs, locations, and quotes
               each lived somewhere different. Etch was designed to connect the
-              whole journey, from overseas order to customer quote.
+              whole journey, from import to installation.
             </p>
             <p>
               The request started as a CRM. Research showed that faster quotes
