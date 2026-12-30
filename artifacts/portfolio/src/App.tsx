@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -14,11 +14,11 @@ import {
   Timer,
   Printer,
 } from "lucide-react";
-import Metrics from "./Metrics";
 import Library from "./Library";
 import CaseStudies from "./CaseStudies";
 import { trackEvent } from "./lib/analytics";
 import { files, quotes, resume, urls } from "./data";
+const Metrics = lazy(() => import("./Metrics"));
 const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
 const nav = [
@@ -559,7 +559,11 @@ function App() {
         <Work />
         <CaseStudies />
         <section id="performance">
-          <Metrics />
+          <Suspense
+            fallback={<p className="wrap">Loading performance data…</p>}
+          >
+            <Metrics />
+          </Suspense>
         </section>
         <section id="data">
           <div className="wrap split" id="reviews">

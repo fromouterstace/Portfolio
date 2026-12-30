@@ -3,6 +3,7 @@ import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { healthCheckHandler } from "./routes/health";
 import {
   addClickjackingHeaders,
   handleApiError,
@@ -36,6 +37,7 @@ app.use(express.json({ limit: "256kb" }));
 app.use(express.urlencoded({ extended: false, limit: "256kb" }));
 app.use(monitorApiRequest);
 
+app.get("/", healthCheckHandler);
 app.use("/api", router);
 app.use(handleApiError);
 
