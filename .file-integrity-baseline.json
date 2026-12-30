@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T06:08:42.562Z",
+  "createdAt": "2026-12-30T06:11:14.105Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -499,7 +499,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/App.tsx": {
-      "sha256": "644ed7fc64c755ac3380852865222cc72a7f12f4ea6fa701b0cd745195225efb",
+      "sha256": "95c1ddffad4d2bd2ed7477be8f212e97cf8e648ce94caea2b31b5093099c05ee",
       "mode": 420
     },
     "artifacts/portfolio/src/Bars.tsx": {
@@ -507,7 +507,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/CaseStudies.tsx": {
-      "sha256": "49f0f897a43889eb90eaf93d6892675833621f3cb78aba58606d70132ca2331a",
+      "sha256": "568e5094aea9aa937de2527ccc226c2f1dec83cc4eb20dc42fee9ee55b2e998c",
       "mode": 420
     },
     "artifacts/portfolio/src/components/error-boundary.tsx": {
@@ -947,5 +947,5 @@
       "mode": 420
     }
   },
-  "signature": "f0ded51c84376595a42b059b9b5c1e277cb3d26bf5cbd9ea3d3d222599899bf5"
+  "signature": "a17e514df735c95b6216224516c74c47330020cbbca587cc01756c1a566aa99b"
 }

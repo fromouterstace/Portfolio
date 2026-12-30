@@ -23,8 +23,8 @@ const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
 const nav = [
   "Shipped",
-  "Work",
   "Case Studies",
+  "Work",
   "Datasets",
   "Testimonials",
   "Resume",
@@ -381,7 +381,7 @@ function Shipped() {
 function Work() {
   return (
     <section id="work" className="wrap">
-      <small>02 / Portfolio</small>
+      <small>03 / Portfolio</small>
       <h2>
         Selected work
         <b />
@@ -559,8 +559,8 @@ function App() {
       <Hero />
       <main>
         <Shipped />
-        <Work />
         <CaseStudies />
+        <Work />
         <section id="performance">
           <Suspense
             fallback={<p className="wrap">Loading performance data…</p>}
