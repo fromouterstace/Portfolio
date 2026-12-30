@@ -59,8 +59,9 @@ const productFlow = [
       "Price by bundle or slab, starting from cost and the company’s standard markup.",
   },
   {
-    title: "Quote available stock",
-    detail: "Show only slabs marked available, and put overdue work first.",
+    title: "Business Reporting",
+    detail:
+      "Empowered by one standardized string identifier - Finance now has granular, line item reporting of data that can be saved into reports or imported into QuickBooks.",
   },
 ];
 
