@@ -727,10 +727,12 @@ footer .actions {
 .case > .split {
   margin-bottom: 32px;
 }
-.case img {
-  width: 140px;
+.case summary img {
+  width: clamp(72px, 10vw, 140px);
   border-radius: 8px;
-  margin-bottom: 20px;
+}
+.case summary span {
+  font-size: inherit;
 }
 .case h3 {
   font-size: clamp(26px, 2.8vw, 40px);

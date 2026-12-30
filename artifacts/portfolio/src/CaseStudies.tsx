@@ -96,12 +96,12 @@ export default function CaseStudies() {
         }}
       >
         <summary>
-          Doubling the close rate as Interim Director at Indiegogo
+          <img src={logo} alt="Indiegogo logo" />
+          <span>Doubling the close rate as Interim Director at Indiegogo</span>
           <Plus />
         </summary>
         <div className="split">
           <div>
-            <img loading="lazy" src={logo} alt="Indiegogo logo" />
             <p className="meta">
               Stacy Bradford, Interim Director of Hardware and Sales at Indiegogo
               <br />
