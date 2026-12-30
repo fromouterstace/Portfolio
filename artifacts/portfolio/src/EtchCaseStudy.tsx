@@ -128,7 +128,7 @@ export default function EtchCaseStudy() {
 
         <div className="split etch-intro">
           <div>
-            <h3>One record for every slab of stone</h3>
+            <h3>One Inventory Item. One etchID.</h3>
             <p>
               The company imports natural stone, stores it across several sites,
               and sells it slab by slab. Orders, costs, locations, and quotes
