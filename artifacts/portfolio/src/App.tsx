@@ -241,7 +241,15 @@ function Hero() {
             <div className="stat" key={label} data-testid={"stat-" + value}>
               <Icon />
               <strong>
-                <a href="#data" aria-label={value + ", check my math"}>
+                <a
+                  href={value === "$168K" ? "#performance" : "#data"}
+                  aria-label={
+                    value +
+                    (value === "$168K"
+                      ? ", performance and impact"
+                      : ", check my math")
+                  }
+                >
                   {value}
                 </a>
               </strong>

@@ -59,7 +59,7 @@ export const metricSets = [
         "value": 50,
         "cites": [
           {
-            "text": "2x Team Annual Quota Attainment chAMPIRE! Attaining 400% and 132% in 2020 and 2022, respectively. Citation coming soon!"
+            "text": "2x Team Annual Quota Attainment chAMPIRE! Attaining 400% and 132% in 2020 and 2022, respectively. Proprietary company data. Available upon request."
           }
         ]
       },
@@ -68,7 +68,7 @@ export const metricSets = [
         "value": 93,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -97,7 +97,7 @@ export const metricSets = [
         "value": 168,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       }
@@ -121,7 +121,7 @@ export const metricSets = [
             "url": "https://drive.google.com/file/d/1LgO-Ba77vaFWkdP-Kojws0zlDazK-vdW/view"
           },
           {
-            "text": "Additional Citations Coming Soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -151,7 +151,7 @@ export const metricSets = [
         "value": -19,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -197,7 +197,7 @@ export const metricSets = [
         "value": 2,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -206,7 +206,7 @@ export const metricSets = [
         "value": 2.5,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -215,7 +215,7 @@ export const metricSets = [
         "value": 3,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -238,7 +238,7 @@ export const metricSets = [
         "value": 24,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -257,7 +257,7 @@ export const metricSets = [
         "value": 28.7,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       },
@@ -266,7 +266,7 @@ export const metricSets = [
         "value": 47.6,
         "cites": [
           {
-            "text": "Coming soon!"
+            "text": "Proprietary company data. Available upon request."
           }
         ]
       }

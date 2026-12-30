@@ -18,6 +18,7 @@ import { trackEvent } from "./lib/analytics";
 import { metricSets } from "./metrics-data";
 
 const red = "#ff0000";
+const onRequest = "Available upon request.";
 const ivory = "#f4f2ea";
 const short = (label: string) =>
   label.length > 24 ? label.slice(0, 23).trimEnd() + "…" : label;
@@ -161,6 +162,11 @@ export default function Metrics() {
                   <em key={c.text}>
                     {c.text === "See Resume" ? (
                       <a href="#resume">{c.text}</a>
+                    ) : c.text.endsWith(onRequest) ? (
+                      <>
+                        {c.text.slice(0, -onRequest.length)}
+                        <a href="#contact">Available upon request</a>.
+                      </>
                     ) : (
                       c.text
                     )}
