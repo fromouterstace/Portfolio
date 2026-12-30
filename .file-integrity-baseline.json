@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T06:30:17.536Z",
+  "createdAt": "2026-12-30T06:35:18.744Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -503,7 +503,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/App.tsx": {
-      "sha256": "891e24c24ed3294caaba9fe870bed374ec36afd981ff2bf06990c9e78a5ddf39",
+      "sha256": "5a318a7ffb27297141741f3d04f21e2640af75b4f847c7f06c3367584f21dbe5",
       "mode": 420
     },
     "artifacts/portfolio/src/Bars.tsx": {
@@ -755,7 +755,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/index.css": {
-      "sha256": "419a85102073e694ddea0383fa1888d76439a4d1a03c85c594d4bd2da8680e15",
+      "sha256": "6598d9bd55c3d5909a7fc090a1a4c379e9bd5965316cbd9397249550edb62154",
       "mode": 420
     },
     "artifacts/portfolio/src/lib/analytics.ts": {
@@ -951,5 +951,5 @@
       "mode": 420
     }
   },
-  "signature": "823417fca9c1140c25677ed5779f27726e806cec2a2890d4592fcb7ac611ac97"
+  "signature": "0c7b6ec5e419c450907879048baae5cbc1fbebdc5d11694db789aac8af59a773"
 }

@@ -240,7 +240,15 @@ function Hero() {
           {stats.map(({ icon: Icon, value, label, note }) => (
             <div className="stat" key={label} data-testid={"stat-" + value}>
               <Icon />
-              <strong>{value}</strong>
+              <strong>
+                {value === "$168K" ? (
+                  value
+                ) : (
+                  <a href="#data" aria-label={value + ", check my math"}>
+                    {value}
+                  </a>
+                )}
+              </strong>
               {label}
               {note && <p className="stat-note">{note}</p>}
             </div>
