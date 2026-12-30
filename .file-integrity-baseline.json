@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T05:23:49.924Z",
+  "createdAt": "2026-12-30T05:25:02.917Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -747,7 +747,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/index.css": {
-      "sha256": "16ebfb6e9e63975df7a9d3ef0e76471cb68aed003b5d87d5c77a8d4e2b697d4a",
+      "sha256": "7eea7b105d5aacb0c0582628d4a93c843f921df71d7e76f03e298f34477e710c",
       "mode": 420
     },
     "artifacts/portfolio/src/lib/analytics.ts": {
@@ -783,7 +783,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/SkunkworksCaseStudy.tsx": {
-      "sha256": "18c5c0962af3b008a4086021049ded5320fe82e1d37253d29572ef0b4bd0712a",
+      "sha256": "151d84bef6fd0ea5f0ee8b06ab00433bfebbb6df70afb098de0438f3dc4edbd9",
       "mode": 420
     },
     "artifacts/portfolio/tsconfig.json": {
@@ -943,5 +943,5 @@
       "mode": 420
     }
   },
-  "signature": "8a726faf7affa4334f36cfcbae48fbb5a8fc9ab86a1f4ceb46682cc0d9ef34cf"
+  "signature": "f04999c06be049b83e380fed2048e8d10580840ff2bc9858ef7e40aef49e68a6"
 }

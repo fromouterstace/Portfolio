@@ -121,18 +121,17 @@ export default function SkunkworksCaseStudy() {
         <Plus />
       </summary>
 
-      <div className="split">
+      <div className="split skunk-intro">
         <div>
           <p>
             Across 134 campaigns, sales worked 34% and left 66% to everyone
             else. The campaigns sales worked brought in 98% of the $16.7 million
             raised.
           </p>
-        </div>
-        <div>
           <h4>Average raised per campaign</h4>
           <Bars title="Average raised per campaign" bars={average} />
         </div>
+        <img loading="lazy" src={mascot} alt="Skunk Works skunk mascot" />
       </div>
 
       <h3>The playbook: pick, measure, equip, sell</h3>

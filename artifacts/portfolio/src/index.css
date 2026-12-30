@@ -736,6 +736,14 @@ footer .actions {
   object-fit: contain;
   background: #fff;
 }
+.skunk-intro {
+  align-items: center;
+}
+.skunk-intro > img {
+  width: min(100%, 320px);
+  height: auto;
+  justify-self: center;
+}
 .case-skunk > summary img {
   aspect-ratio: 1200 / 630;
   object-fit: contain;
