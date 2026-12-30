@@ -49,9 +49,9 @@ const productFlow = [
     ),
   },
   {
-    title: "Place each slab",
+    title: "Inventory Tracking",
     detail:
-      "Assign a slab ID on arrival, then record its location at each site.",
+      "Each slab is assigned an etchID and tracked across a repeatable 7 step journey per site from accounts payable to accounts receivable.",
   },
   {
     title: "Set a starting price",
