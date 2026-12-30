@@ -67,7 +67,7 @@ const results: { title: string; note: string; bars: Bar[] }[] = [
 export default function CaseStudies() {
   return (
     <section id="cases" className="wrap">
-      <small>03 / Case Studies</small>
+      <small>04 / Case Studies</small>
       <h2>
         Case studies
         <b />

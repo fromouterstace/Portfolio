@@ -31,9 +31,9 @@ const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
 const nav = [
   "Shipped",
+  "Datasets",
   "Case Studies",
   "Work",
-  "Datasets",
   "Testimonials",
   "Resume",
 ];
@@ -481,7 +481,7 @@ function Shipped() {
 function Work() {
   return (
     <section id="work" className="wrap">
-      <small>04 / Portfolio</small>
+      <small>05 / Portfolio</small>
       <h2>
         Selected work
         <b />
@@ -666,12 +666,10 @@ function App() {
             <Metrics />
           </Suspense>
         </section>
-        <CaseStudies />
-        <Work />
         <section id="data">
           <div className="wrap split" id="reviews">
             <div>
-              <small>06 / Open-source datasets</small>
+              <small>03 / Open-source datasets</small>
               <h2>
                 Check my math
                 <b />
@@ -704,8 +702,10 @@ function App() {
             </div>
           </div>
         </section>
+        <CaseStudies />
+        <Work />
         <section className="wrap" id="testimonials">
-          <small>07 / Testimonials</small>
+          <small>06 / Testimonials</small>
           <h2>
             Don’t take my word for it
             <b />
@@ -732,7 +732,7 @@ function App() {
           ))}
         </section>
         <section className="wrap" id="resume">
-          <small>08 / Resume</small>
+          <small>07 / Resume</small>
           <h2>
             Stacy Bradford
             <b />
@@ -781,7 +781,7 @@ function App() {
         <div className="wrap">
           <div className="split">
             <div>
-              <small>09 / Contact</small>
+              <small>08 / Contact</small>
               <h2>
                 Beam me up
                 <b />
