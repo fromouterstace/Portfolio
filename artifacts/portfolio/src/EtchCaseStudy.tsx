@@ -130,14 +130,27 @@ export default function EtchCaseStudy() {
           <div>
             <h3>One Inventory Item. One etchID.</h3>
             <p>
-              The company imports natural stone, stores it across several sites,
-              and sells it slab by slab. Orders, costs, locations, and quotes
-              each lived somewhere different. Etch was designed to connect the
-              whole journey, from import to installation.
-            </p>
-            <p>
-              The request started as a CRM. Research showed that faster quotes
-              would only help if the stock behind them could be trusted.
+              Knowing that I've been mentored by a founding member of{" "}
+              <a
+                href="https://salesforce.com"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackEvent("outbound_link_clicked", {
+                    link: "Salesforce",
+                    domain: "salesforce.com",
+                  })
+                }
+              >
+                Salesforce
+              </a>
+              's sales team - Texas Counter Fitters retained me in the spring of
+              2025 to build a CRM. The problem was - I had never been in a
+              natural stone shop before, but if I had - one can tell you that
+              they would all be different. I say that because every organization
+              within the natural stone industry uses a different set of
+              internal identifiers for record keeping. Taxonomical islandry the
+              industry is, but with etchID - it doesn't have to be.
             </p>
           </div>
 
