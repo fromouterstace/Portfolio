@@ -360,18 +360,6 @@ function Shipped() {
           <b>.</b>
         </blockquote>
       </article>
-
-      <article className="product">
-        <small>Side project</small>
-        <h3>Japanese Baseball Translator</h3>
-        <p>A translator app for Japanese baseball.</p>
-        <div className="links">
-          <Out url="https://replit.com/@fromouterstace/Japanese-Baseball-Translator">
-            View on Replit
-          </Out>
-          <Out url="https://github.com/fromouterstace">All of my GitHub</Out>
-        </div>
-      </article>
     </section>
   );
 }
