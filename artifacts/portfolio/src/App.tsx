@@ -34,7 +34,7 @@ const stats = [
   {
     icon: Rocket,
     value: "$75M+",
-    label: "raised by creators",
+    label: "Raised by creators",
     note: "On Indiegogo",
   },
   { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
