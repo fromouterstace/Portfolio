@@ -825,8 +825,7 @@ footer .actions {
   max-width: 72ch;
 }
 .etch-stakeholders blockquote,
-.etch-capabilities article,
-.etch-feedback article {
+.etch-capabilities article {
   border: var(--line);
   border-radius: 12px;
   background: #ffffff08;
@@ -863,8 +862,7 @@ footer .actions {
   font-size: 14px;
 }
 .etch-stakeholders,
-.etch-capabilities,
-.etch-feedback {
+.etch-capabilities {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -882,12 +880,10 @@ footer .actions {
   font-weight: 600;
   line-height: 1.35;
 }
-.etch-capabilities p,
-.etch-feedback p {
+.etch-capabilities p {
   margin: 10px 0 0;
 }
-.etch-capabilities article h4,
-.etch-feedback article h4 {
+.etch-capabilities article h4 {
   margin-bottom: 0;
 }
 .etch-takeaway {
@@ -935,8 +931,7 @@ footer .actions {
   }
   .etch-metrics,
   .etch-stakeholders,
-  .etch-capabilities,
-  .etch-feedback {
+  .etch-capabilities {
     grid-template-columns: 1fr;
   }
   .case > summary {

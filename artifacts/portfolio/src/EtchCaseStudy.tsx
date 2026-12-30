@@ -59,39 +59,6 @@ const productFlow = [
   },
 ];
 
-const scopeChanges = [
-  {
-    title: "Material cost was not landed cost",
-    detail:
-      "The purchasing manager flagged freight and tariffs. Full landed cost went onto the build list.",
-  },
-  {
-    title: "They needed slabs, not just bundles",
-    detail:
-      "By the December demo, a packing list mapped each slab to its order.",
-  },
-  {
-    title: "Their work starts before the invoice",
-    detail:
-      "They open an order while booking the container, so container building went onto the build list.",
-  },
-  {
-    title: "Aging orders needed to surface",
-    detail:
-      "Paid material should leave within 30 days. The December demo put overdue work first.",
-  },
-  {
-    title: "Showroom invoicing was still a request",
-    detail:
-      "The quote builder was part of the December demo. Sending an invoice by phone had not yet been shown working.",
-  },
-  {
-    title: "Location updates were getting lost",
-    detail:
-      "The design replaces chat photos with a slab scan and a recorded move.",
-  },
-];
-
 export default function EtchCaseStudy() {
   return (
     <details
@@ -198,16 +165,6 @@ export default function EtchCaseStudy() {
             <article key={step.title}>
               <h4>{step.title}</h4>
               <p>{step.detail}</p>
-            </article>
-          ))}
-        </div>
-
-        <h3>What users asked for, and where it went</h3>
-        <div className="etch-feedback">
-          {scopeChanges.map((change) => (
-            <article key={change.title}>
-              <h4>{change.title}</h4>
-              <p>{change.detail}</p>
             </article>
           ))}
         </div>
