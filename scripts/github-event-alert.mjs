@@ -152,33 +152,41 @@ function changedWorkflowPaths(event) {
   return changedPaths;
 }
 
-function workflowFilesAlert(event, repository) {
-  const paths = changedWorkflowPaths(event);
-  if (!paths.size) return null;
+function commitSummaries(commits) {
+  return commits.slice(-5).map((commit) => {
+    const sha = safeCommit(commit?.id)?.slice(0, 7) ?? "unknown";
+    const subject = String(commit?.message ?? "").split("\n")[0];
+    return `• ${sha} ${safeText(subject, 100)}`;
+  });
+}
 
+function pushAlert(event, repository) {
+  const commits = Array.isArray(event?.commits) ? event.commits : [];
+  const paths = [...changedWorkflowPaths(event)];
   const compareUrl = safeGitHubUrl(event?.compare);
   const branch = String(event?.ref ?? "").replace(/^refs\/heads\//, "");
-  const commits = Array.isArray(event?.commits) ? event.commits : [];
-  const changedFiles = [...paths];
-  const visiblePaths = changedFiles
-    .slice(0, 8)
-    .map((path) => `• ${safeText(path, 180)}`);
-  const omittedCount = changedFiles.length - visiblePaths.length;
+  const pusher = optionalText(event?.pusher?.name, 80);
   const commit = safeCommit(event?.head_commit?.id);
   const occurredAt = safeTimestamp(event?.head_commit?.timestamp);
+  const omittedPaths = paths.length - 8;
   return formatAlert([
-    "GitHub Actions workflow files changed · HIGH",
+    paths.length
+      ? "GitHub push changed workflow files · HIGH"
+      : "GitHub push · INFO",
     `Repository: ${repository}`,
     `Branch: ${safeText(branch, 90)}`,
-    `Changed workflow files: ${paths.size}`,
+    event?.deleted ? "Branch was deleted" : undefined,
+    pusher ? `Pushed by: ${pusher}` : undefined,
     `Commits in push: ${commits.length}`,
     commit ? `Head commit: ${commit}` : undefined,
     occurredAt ? `Commit time (UTC): ${occurredAt}` : undefined,
-    ...visiblePaths,
-    omittedCount > 0
-      ? `Additional workflow files not shown: ${omittedCount}`
-      : undefined,
     compareUrl ? `Compare: ${compareUrl}` : undefined,
+    ...commitSummaries(commits),
+    paths.length ? `Changed workflow files: ${paths.length}` : undefined,
+    ...paths.slice(0, 8).map((path) => `• ${safeText(path, 180)}`),
+    omittedPaths > 0
+      ? `Additional workflow files not shown: ${omittedPaths}`
+      : undefined,
   ]);
 }
 
@@ -190,7 +198,7 @@ export function buildGitHubAlert(eventName, event) {
     case "pull_request":
       return dependabotPullRequestAlert(event, repository);
     case "push":
-      return workflowFilesAlert(event, repository);
+      return pushAlert(event, repository);
     default:
       return null;
   }

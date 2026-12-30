@@ -2,13 +2,12 @@ name: GitHub alerts
 
 on:
   workflow_run:
+    workflows: ["**"]
     types: [completed]
   pull_request:
     types: [opened, reopened, synchronize]
   push:
-    branches: [main]
-    paths:
-      - ".github/workflows/**"
+    branches: ["**"]
 
 permissions:
   contents: read

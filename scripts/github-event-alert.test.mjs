@@ -109,7 +109,7 @@ test("alerts Dependabot pull requests without including arbitrary PR body text",
   );
 });
 
-test("alerts edits to workflow definitions but not other file changes", () => {
+test("alerts every push and raises severity for workflow edits", () => {
   const alert = buildGitHubAlert("push", {
     repository,
     ref: "refs/heads/main",
@@ -126,19 +126,29 @@ test("alerts edits to workflow definitions but not other file changes", () => {
       },
     ],
   });
-  assert.match(alert, /workflow files changed/);
+  assert.match(alert, /changed workflow files · HIGH/);
   assert.match(alert, /Changed workflow files: 1/);
   assert.match(alert, /Commits in push: 1/);
   assert.match(alert, /Head commit: 0123456789ab/);
   assert.match(alert, /Commit time \(UTC\): 2026-12-29T19:52:00\.000Z/);
   assert.match(alert, /• \.github\/workflows\/ci\.yml/);
-  assert.equal(
-    buildGitHubAlert("push", {
-      repository,
-      commits: [{ added: ["src/app.ts"], modified: [], removed: [] }],
-    }),
-    null,
-  );
+  const ordinary = buildGitHubAlert("push", {
+    repository,
+    ref: "refs/heads/feature",
+    pusher: { name: "stacy" },
+    commits: [
+      {
+        id: "abcdef1234567890",
+        message: "Update copy\n\nprivate detail",
+        modified: ["src/app.ts"],
+      },
+    ],
+  });
+  assert.match(ordinary, /GitHub push · INFO/);
+  assert.match(ordinary, /Branch: feature/);
+  assert.match(ordinary, /Pushed by: stacy/);
+  assert.match(ordinary, /• abcdef1 Update copy/);
+  assert.doesNotMatch(ordinary, /private detail/);
 });
 
 test("sends successful run summaries and disables Discord mentions", async () => {
