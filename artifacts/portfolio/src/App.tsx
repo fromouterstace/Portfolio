@@ -10,8 +10,9 @@ import {
   TrendingUp,
   Rocket,
   Trophy,
-  Layers,
-  Timer,
+  Target,
+  Percent,
+  DollarSign,
   Printer,
 } from "lucide-react";
 import Library from "./Library";
@@ -39,16 +40,13 @@ const stats = [
   },
   { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
   {
-    icon: Timer,
-    value: "8",
-    unit: "Months",
-    label: "Hire to Promotion (avg.)",
+    icon: Target,
+    value: "143%",
+    label: "Average quota attainment across six quarters",
+    note: "($1M+ annual)",
   },
-  {
-    icon: Layers,
-    value: "4+",
-    label: "Generalist with cross-functional teams skillset",
-  },
+  { icon: Percent, value: "39%", label: "Individual win rate" },
+  { icon: DollarSign, value: "$168K", label: "Average contract value" },
 ];
 function Sky() {
   return (
@@ -239,13 +237,10 @@ function Hero() {
           <Moon />
         </div>
         <div className="stats">
-          {stats.map(({ icon: Icon, value, unit, label, note }) => (
+          {stats.map(({ icon: Icon, value, label, note }) => (
             <div className="stat" key={label} data-testid={"stat-" + value}>
               <Icon />
-              <strong>
-                {value}
-                {unit && <span> {unit}</span>}
-              </strong>
+              <strong>{value}</strong>
               {label}
               {note && <p className="stat-note">{note}</p>}
             </div>

@@ -241,10 +241,6 @@ details[open] > div {
   letter-spacing: -0.06em;
   margin: 4px 0;
 }
-.stat span {
-  font-size: 0.54em;
-  letter-spacing: -0.04em;
-}
 section,
 footer {
   padding: 95px 0;
@@ -516,7 +512,7 @@ footer details img {
   .stat:nth-child(odd) {
     border: none;
   }
-  .stat:last-child {
+  .stat:last-child:nth-child(odd) {
     flex-basis: 100%;
   }
   .stat strong {
