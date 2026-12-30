@@ -1,0 +1,269 @@
+import { Plus } from "lucide-react";
+import { trackEvent } from "./lib/analytics";
+
+const etchPreview = import.meta.env.BASE_URL + "images/etch-home.webp";
+
+const researchFindings = [
+  {
+    role: "The owner",
+    quote: "“It’s like zero, man.”",
+    detail:
+      "Quotes lived in Excel, there was no shared CRM, and inventory sat in a third-party tool. Using it for quotes would have exposed client and pricing data.",
+  },
+  {
+    role: "The sales rep",
+    quote: "“The more of those we could combine into our CRM would be ideal.”",
+    detail:
+      "He wanted to walk the showroom with a customer and send an invoice from his phone within minutes.",
+  },
+  {
+    role: "The purchasing manager",
+    quote: "“That would help me a lot, to be honest.”",
+    detail:
+      "She kept container tracking in a spreadsheet, documents in order folders, checked carrier sites weekly, then re-entered the details when stone arrived.",
+  },
+  {
+    role: "The inventory and payments lead",
+    quote:
+      "“Sales looks at material, and they don’t know whether it’s accurate or not.”",
+    detail:
+      "Forklift moves arrived as chat photos. A missed message or typo left inventory wrong, so sales could not trust what they saw.",
+  },
+];
+
+const saleSteps = [
+  ["Excel", "Build the order and send it to the customer"],
+  ["Payment tool", "Send a separate link for the deposit or full amount"],
+  ["Screenshot", "Capture the receipt after payment"],
+  ["Email", "Attach the receipt, order, slab locations, and packing list"],
+  ["Manual check", "Wait for a colleague to confirm the price and approve"],
+  ["Handoff", "Arrange delivery or pickup"],
+];
+
+const productFlow = [
+  {
+    title: "Read supplier paperwork",
+    detail:
+      "Upload an invoice or packing list. Claude’s vision model turns it into structured data for a person to check.",
+  },
+  {
+    title: "Track the shipment",
+    detail:
+      "Move orders through approval, sea, port, customs, and the road to the warehouse.",
+  },
+  {
+    title: "Place each slab",
+    detail:
+      "Assign a slab ID on arrival, then record its location at each site.",
+  },
+  {
+    title: "Set a starting price",
+    detail:
+      "Price by bundle or slab, starting from cost and the company’s standard markup.",
+  },
+  {
+    title: "Quote available stock",
+    detail: "Show only slabs marked available, and put overdue work first.",
+  },
+];
+
+const scopeChanges = [
+  {
+    title: "Material cost was not landed cost",
+    detail:
+      "The purchasing manager flagged freight and tariffs. Full landed cost went onto the build list.",
+  },
+  {
+    title: "She needed slabs, not just bundles",
+    detail:
+      "By the December demo, a packing list mapped each slab to its order.",
+  },
+  {
+    title: "Her work starts before the invoice",
+    detail:
+      "She opens an order while booking the container, so container building went onto the build list.",
+  },
+  {
+    title: "Aging orders needed to surface",
+    detail:
+      "Paid material should leave within 30 days. The December demo put overdue work first.",
+  },
+  {
+    title: "Showroom invoicing was still a request",
+    detail:
+      "The quote builder was part of the December demo. Sending an invoice by phone had not yet been shown working.",
+  },
+  {
+    title: "Location updates were getting lost",
+    detail:
+      "The design replaces chat photos with a slab scan and a recorded move.",
+  },
+];
+
+export default function EtchCaseStudy() {
+  return (
+    <details
+      className="case case-etch"
+      onToggle={(event) => {
+        if (event.currentTarget.open)
+          trackEvent("case_study_opened", { study: "etch_stone_erp" });
+      }}
+    >
+      <summary>
+        <img
+          src={etchPreview}
+          alt="Etch prototype showing natural stone inventory on a phone and laptop"
+          loading="lazy"
+        />
+        <span>Etch, an ERP for the natural stone industry</span>
+        <Plus aria-hidden="true" />
+      </summary>
+
+      <div className="etch-content">
+        <p className="meta">
+          Stacy Bradford · Texas Counter Fitters
+          <br />
+          Work began May 2025 · Status as of January 2026
+        </p>
+
+        <div className="split etch-intro">
+          <div>
+            <h3>One record for every slab of stone</h3>
+            <p>
+              The company imports natural stone, stores it across several sites,
+              and sells it slab by slab. Orders, costs, locations, and quotes
+              each lived somewhere different. Etch was designed to connect the
+              whole journey, from overseas order to customer quote.
+            </p>
+            <p>
+              The request started as a CRM. Research showed that faster quotes
+              would only help if the stock behind them could be trusted.
+            </p>
+          </div>
+
+          <aside className="etch-id-card">
+            <small>One ID grows with the stone</small>
+            <code>126.3.TXCQTETAJPOL.3.6</code>
+            <ul>
+              <li>Order 126.3.TXC: the first 2026 order, three crates</li>
+              <li>QTETAJPOL: polished Taj Mahal quartzite</li>
+              <li>.3: the third bundle in the order</li>
+              <li>.6: the sixth slab in that bundle</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div className="etch-metrics" aria-label="Reported process baseline">
+          <article>
+            <strong>97</strong>
+            <span>
+              purchase orders in 2025, tracked in one person’s spreadsheet by
+              early October
+            </span>
+          </article>
+          <article>
+            <strong>3+ months</strong>
+            <span>from finding a stone to its arrival in Houston</span>
+          </article>
+          <article>
+            <strong>20+ min</strong>
+            <span>of typing to enter a single container</span>
+          </article>
+        </div>
+
+        <h3>Four people, four versions of the same problem</h3>
+        <div className="etch-stakeholders">
+          {researchFindings.map((finding) => (
+            <blockquote key={finding.role}>
+              <small>{finding.role}</small>
+              <p className="etch-quote">{finding.quote}</p>
+              <p>{finding.detail}</p>
+            </blockquote>
+          ))}
+        </div>
+
+        <h3>What one sale took</h3>
+        <p>
+          The sales rep walked through a sale where the order, payment, and slab
+          location never sat in the same place.
+        </p>
+        <ol className="etch-flow">
+          {saleSteps.map(([tool, action], index) => (
+            <li key={tool}>
+              <small>
+                0{index + 1} / {tool}
+              </small>
+              <p>{action}</p>
+            </li>
+          ))}
+        </ol>
+
+        <h3>Design the full path, not just the CRM</h3>
+        <p>
+          The product design connected the steps that purchasing, inventory, and
+          sales needed to trust a quote.
+        </p>
+        <div className="etch-capabilities">
+          {productFlow.map((step) => (
+            <article key={step.title}>
+              <h4>{step.title}</h4>
+              <p>{step.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3>What users asked for, and where it went</h3>
+        <div className="etch-feedback">
+          {scopeChanges.map((change) => (
+            <article key={change.title}>
+              <h4>{change.title}</h4>
+              <p>{change.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3>Status at the January 2026 review</h3>
+        <p>
+          Etch was still in development, not yet in daily use. The plan was a
+          small internal pilot with purchasing, sales, and operations before any
+          public launch.
+        </p>
+        <div className="etch-status">
+          <article>
+            <h4>Shown working in demos</h4>
+            <ul>
+              <li>
+                Invoice and packing-list reading above 90% confidence, with a
+                person checking the results
+              </li>
+              <li>Order tracking from supplier to warehouse</li>
+              <li>Slab IDs, locations, and stock by site</li>
+              <li>Quote builder and payments dashboard</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Designed or still to finish</h4>
+            <ul>
+              <li>Reading documents from every supplier</li>
+              <li>Including freight and tariffs in the price</li>
+              <li>Slab scanning and container building</li>
+              <li>Customer inventory page with an AI assistant</li>
+            </ul>
+          </article>
+        </div>
+
+        <blockquote className="etch-takeaway">
+          The owner and sales rep wanted faster quotes. Purchasing and inventory
+          showed why those quotes could not be trusted yet. Etch had to solve
+          both.
+        </blockquote>
+
+        <p className="meta">
+          Based on recorded team calls, mostly from May 2025 through January
+          2026. Figures are what people reported on those calls. An early
+          prototype by the owner and a colleague came before this build.
+        </p>
+      </div>
+    </details>
+  );
+}

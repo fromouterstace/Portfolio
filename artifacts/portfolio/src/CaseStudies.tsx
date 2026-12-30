@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { trackEvent } from "./lib/analytics";
+import EtchCaseStudy from "./EtchCaseStudy";
 
 const logo = import.meta.env.BASE_URL + "images/greengenta_indiegogo.webp";
 
@@ -86,6 +87,7 @@ export default function CaseStudies() {
         Case studies
         <b />
       </h2>
+      <EtchCaseStudy />
       <details
         className="case"
         onToggle={(e) => {
@@ -103,7 +105,8 @@ export default function CaseStudies() {
         <div className="split">
           <div>
             <p className="meta">
-              Stacy Bradford, Interim Director of Hardware and Sales at Indiegogo
+              Stacy Bradford, Interim Director of Hardware and Sales at
+              Indiegogo
               <br />
               December 2021 to September 2022
             </p>
