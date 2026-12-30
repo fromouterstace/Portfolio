@@ -233,9 +233,8 @@ export default function EtchCaseStudy() {
         </div>
 
         <blockquote className="etch-takeaway">
-          The owner and sales rep wanted faster quotes. Purchasing and inventory
-          showed why those quotes could not be trusted yet. Etch had to solve
-          both.
+          That translates into an average of 2+ weeks per year etch saves each
+          individual Procurement and Sales team members in annual time savings.
         </blockquote>
 
         <p className="meta">
