@@ -64,6 +64,39 @@ function safeLabel(value: string | undefined, maxLength = 72): string {
   return (value ?? "unknown").replace(/[\r\n`<>]/g, "_").slice(0, maxLength);
 }
 
+function nestedValues(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value;
+  if (value && typeof value === "object") {
+    return Object.values(value as Record<string, unknown>);
+  }
+  return [];
+}
+
+function collectInspectableStrings(value: unknown): string[] {
+  const chunks: string[] = [];
+  const pending = [{ value, depth: 0 }];
+  let remaining = 8_192;
+  let visited = 0;
+
+  while (pending.length && remaining > 0) {
+    const current = pending.pop();
+    if (!current || visited++ > 100 || current.depth > 5) continue;
+
+    if (typeof current.value === "string") {
+      const part = current.value.slice(0, remaining);
+      chunks.push(part);
+      remaining -= part.length;
+      continue;
+    }
+
+    const children = nestedValues(current.value);
+    for (let index = children.length - 1; index >= 0; index--) {
+      pending.push({ value: children[index], depth: current.depth + 1 });
+    }
+  }
+  return chunks;
+}
+
 export function findSqlInjectionIndicator(
   requestTarget: string,
   body: unknown,
@@ -94,27 +127,7 @@ export function findSqlInjectionIndicator(
     // Keep the raw query when it contains malformed percent-encoding.
   }
 
-  let remaining = 8_192;
-  let visited = 0;
-  function collect(value: unknown, depth: number): void {
-    if (remaining <= 0 || visited++ > 100 || depth > 5) return;
-    if (typeof value === "string") {
-      const part = value.slice(0, remaining);
-      chunks.push(part);
-      remaining -= part.length;
-      return;
-    }
-    if (Array.isArray(value)) {
-      for (const item of value) collect(item, depth + 1);
-      return;
-    }
-    if (value && typeof value === "object") {
-      for (const item of Object.values(value as Record<string, unknown>)) {
-        collect(item, depth + 1);
-      }
-    }
-  }
-  collect(body, 0);
+  chunks.push(...collectInspectableStrings(body));
   const inspected = chunks.join("\n");
   return patterns.find(([, pattern]) => pattern.test(inspected))?.[0];
 }
@@ -134,6 +147,36 @@ export function createAlertRateLimiter({
     { startedAt: number; sent: number; suppressed: number }
   >();
 
+  function cooldownDecision(channelKey: string, now: number) {
+    const prior = recent.get(channelKey);
+    if (!prior || now - prior.lastSentAt >= perKeyCooldownMs) {
+      return { blocked: false, prior };
+    }
+    prior.suppressed += 1;
+    return { blocked: true, prior };
+  }
+
+  function activeWindow(channel: AlertChannel, now: number) {
+    let window = windows.get(channel);
+    if (!window || now - window.startedAt >= windowMs) {
+      window = {
+        startedAt: now,
+        sent: 0,
+        suppressed: window?.suppressed ?? 0,
+      };
+      windows.set(channel, window);
+    }
+    return window;
+  }
+
+  function pruneRecentAlerts(now: number) {
+    for (const [itemKey, item] of recent) {
+      if (now - item.lastSentAt > perKeyCooldownMs * 2) {
+        recent.delete(itemKey);
+      }
+    }
+  }
+
   return {
     allow(
       channel: AlertChannel,
@@ -141,34 +184,22 @@ export function createAlertRateLimiter({
       now = Date.now(),
     ): { allowed: boolean; suppressed: number } {
       const channelKey = channel + ":" + key;
-      const prior = recent.get(channelKey);
-      if (prior && now - prior.lastSentAt < perKeyCooldownMs) {
-        prior.suppressed += 1;
+      const cooldown = cooldownDecision(channelKey, now);
+      if (cooldown.blocked) {
         return { allowed: false, suppressed: 0 };
       }
 
-      let window = windows.get(channel);
-      if (!window || now - window.startedAt >= windowMs) {
-        window = {
-          startedAt: now,
-          sent: 0,
-          suppressed: window?.suppressed ?? 0,
-        };
-        windows.set(channel, window);
-      }
+      const window = activeWindow(channel, now);
       if (window.sent >= maxPerChannelPerWindow) {
         window.suppressed += 1;
         return { allowed: false, suppressed: 0 };
       }
 
       window.sent += 1;
-      const suppressed = (prior?.suppressed ?? 0) + window.suppressed;
+      const suppressed = (cooldown.prior?.suppressed ?? 0) + window.suppressed;
       window.suppressed = 0;
       recent.set(channelKey, { lastSentAt: now, suppressed: 0 });
-      for (const [itemKey, item] of recent) {
-        if (now - item.lastSentAt > perKeyCooldownMs * 2)
-          recent.delete(itemKey);
-      }
+      pruneRecentAlerts(now);
       return { allowed: true, suppressed };
     },
   };
@@ -194,6 +225,52 @@ export function formatApiAlert(
   return lines.join("\n").slice(0, 1_800);
 }
 
+function warnForMissingWebhook(
+  channel: AlertChannel,
+  warnedChannels: Set<AlertChannel>,
+  warn: (channel: AlertChannel, message: string) => void,
+): void {
+  if (warnedChannels.has(channel)) return;
+  warnedChannels.add(channel);
+  warn(channel, `Discord ${channel} webhook is not configured.`);
+}
+
+function alertRateLimitKey(alert: ApiAlert): string {
+  return [
+    alert.type,
+    alert.method ?? "",
+    normalizeRoute(alert.route ?? "unknown"),
+    alert.ruleCode ?? "",
+    alert.statusCode ?? "",
+  ].join("|");
+}
+
+async function deliverDiscordAlert(
+  webhook: string,
+  content: string,
+  fetcher: typeof fetch,
+): Promise<void> {
+  const url = new URL(webhook);
+  if (
+    url.protocol !== "https:" ||
+    !discordHosts.has(url.hostname) ||
+    !url.pathname.startsWith("/api/webhooks/")
+  ) {
+    throw new Error("invalid webhook destination");
+  }
+
+  const response = await fetcher(url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      content,
+      allowed_mentions: { parse: [] },
+    }),
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) throw new Error("webhook rejected the alert");
+}
+
 export function createDiscordAlertReporter({
   getWebhook = (channel: AlertChannel) => process.env[webhookEnv[channel]],
   fetcher = fetch,
@@ -212,42 +289,19 @@ export function createDiscordAlertReporter({
   return async (channel: AlertChannel, alert: ApiAlert): Promise<void> => {
     const webhook = getWebhook(channel);
     if (!webhook) {
-      if (!missingWebhookWarnings.has(channel)) {
-        missingWebhookWarnings.add(channel);
-        warn(channel, `Discord ${channel} webhook is not configured.`);
-      }
+      warnForMissingWebhook(channel, missingWebhookWarnings, warn);
       return;
     }
 
-    const key = [
-      alert.type,
-      alert.method ?? "",
-      normalizeRoute(alert.route ?? "unknown"),
-      alert.ruleCode ?? "",
-      alert.statusCode ?? "",
-    ].join("|");
-    const decision = limiter.allow(channel, key, now());
+    const decision = limiter.allow(channel, alertRateLimitKey(alert), now());
     if (!decision.allowed) return;
 
     try {
-      const url = new URL(webhook);
-      if (
-        url.protocol !== "https:" ||
-        !discordHosts.has(url.hostname) ||
-        !url.pathname.startsWith("/api/webhooks/")
-      ) {
-        throw new Error("invalid webhook destination");
-      }
-      const response = await fetcher(url, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          content: formatApiAlert(channel, alert, decision.suppressed),
-          allowed_mentions: { parse: [] },
-        }),
-        signal: AbortSignal.timeout(8_000),
-      });
-      if (!response.ok) throw new Error("webhook rejected the alert");
+      await deliverDiscordAlert(
+        webhook,
+        formatApiAlert(channel, alert, decision.suppressed),
+        fetcher,
+      );
     } catch {
       warn(channel, `Discord ${channel} alert delivery failed.`);
     }

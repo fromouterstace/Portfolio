@@ -91,35 +91,43 @@ async function fingerprint(path) {
   return { sha256: await hashFile(path), mode };
 }
 
+function shouldCaptureEntry(entry) {
+  if (entry.isDirectory()) return !ignoredDirectories.has(entry.name);
+  if (entry.isFile()) return !ignoredFile(entry.name);
+  return entry.isSymbolicLink();
+}
+
+async function captureEntry(entry, directory, root, manifest, files) {
+  if (!shouldCaptureEntry(entry)) return;
+
+  const absolutePath = join(directory, entry.name);
+  if (resolve(absolutePath) === manifest) return;
+  const relativePath = relative(root, absolutePath).split(sep).join("/");
+
+  if (entry.isDirectory()) {
+    await scanDirectory(absolutePath, root, manifest, files);
+    return;
+  }
+  if (!entry.isFile() && !entry.isSymbolicLink()) return;
+
+  const result = await fingerprint(absolutePath);
+  if (result) files[relativePath] = result;
+}
+
+async function scanDirectory(directory, root, manifest, files) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  entries.sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    await captureEntry(entry, directory, root, manifest, files);
+  }
+}
+
 export async function scanFiles(root = workspaceRoot, manifest = baselinePath) {
   const absoluteRoot = resolve(root);
   const absoluteManifest = resolve(manifest);
   const files = {};
 
-  async function visit(directory) {
-    const entries = await readdir(directory, { withFileTypes: true });
-    entries.sort((a, b) => a.name.localeCompare(b.name));
-
-    for (const entry of entries) {
-      if (entry.isDirectory() && ignoredDirectories.has(entry.name)) continue;
-      if (entry.isFile() && ignoredFile(entry.name)) continue;
-
-      const absolutePath = join(directory, entry.name);
-      if (resolve(absolutePath) === absoluteManifest) continue;
-      const relativePath = relative(absoluteRoot, absolutePath)
-        .split(sep)
-        .join("/");
-
-      if (entry.isDirectory()) {
-        await visit(absolutePath);
-      } else if (entry.isFile() || entry.isSymbolicLink()) {
-        const result = await fingerprint(absolutePath);
-        if (result) files[relativePath] = result;
-      }
-    }
-  }
-
-  await visit(absoluteRoot);
+  await scanDirectory(absoluteRoot, absoluteRoot, absoluteManifest, files);
   return files;
 }
 
@@ -200,10 +208,74 @@ function issueLabel(issue) {
   return issue.kind;
 }
 
-async function loadTrustedBaseline(webhook) {
-  let raw;
+function classifyNotifications(changes, previousIssues) {
+  const currentIssues = new Map(
+    changes.map((issue) => [issueFingerprint(issue), issue]),
+  );
+  const nextIssues = new Map();
+  const notifications = [];
+
+  for (const [key, issue] of currentIssues) {
+    if (previousIssues.has(key)) {
+      nextIssues.set(key, issue);
+      continue;
+    }
+    notifications.push({
+      type: "new",
+      issue,
+      message: `File integrity alert: ${issueLabel(issue)} \`${safePath(issue.path)}\`.`,
+    });
+  }
+
+  for (const [key, issue] of previousIssues) {
+    if (currentIssues.has(key)) continue;
+    notifications.push({
+      type: "restored",
+      issue,
+      message: `File integrity restored: \`${safePath(issue.path)}\` matches the approved baseline again.`,
+    });
+  }
+
+  return { nextIssues, notifications };
+}
+
+function batchNotifications(notifications, maxLength = 1_700) {
+  const batches = [];
+  let batch = [];
+  let batchLength = 0;
+
+  for (const item of notifications) {
+    if (batch.length && batchLength + item.message.length + 1 > maxLength) {
+      batches.push(batch);
+      batch = [];
+      batchLength = 0;
+    }
+    batch.push(item);
+    batchLength += item.message.length + 1;
+  }
+  if (batch.length) batches.push(batch);
+  return batches;
+}
+
+function addNewIssues(issues, notifications) {
+  for (const item of notifications) {
+    if (item.type === "new") {
+      issues.set(issueFingerprint(item.issue), item.issue);
+    }
+  }
+}
+
+function retainUndeliveredRestorations(issues, notifications) {
+  for (const item of notifications) {
+    if (item.type === "restored") {
+      issues.set(issueFingerprint(item.issue), item.issue);
+    }
+  }
+}
+
+async function readBaselineFile(webhook) {
   try {
-    raw = await readFile(baselinePath);
+    return await readFile(baselinePath);
   } catch {
     await sendDiscord(
       webhook,
@@ -213,21 +285,24 @@ async function loadTrustedBaseline(webhook) {
       "Integrity baseline is missing; regenerate it deliberately.",
     );
   }
+}
 
+async function requireBaselineSigningKey(webhook) {
   const signingKey = process.env[baselineKeyEnv];
-  if (!signingKey) {
-    await sendDiscord(
-      webhook,
-      `File integrity alert: ${baselineKeyEnv} is unavailable; monitoring did not start.`,
-    );
-    throw new Error(
-      `${baselineKeyEnv} is required to verify the integrity baseline.`,
-    );
-  }
+  if (signingKey) return signingKey;
 
-  let parsed;
+  await sendDiscord(
+    webhook,
+    `File integrity alert: ${baselineKeyEnv} is unavailable; monitoring did not start.`,
+  );
+  throw new Error(
+    `${baselineKeyEnv} is required to verify the integrity baseline.`,
+  );
+}
+
+async function parseBaseline(raw, webhook) {
   try {
-    parsed = JSON.parse(raw.toString("utf8"));
+    return JSON.parse(raw.toString("utf8"));
   } catch {
     await sendDiscord(
       webhook,
@@ -235,29 +310,41 @@ async function loadTrustedBaseline(webhook) {
     );
     throw new Error("Integrity baseline is not valid JSON.");
   }
+}
 
-  if (
-    parsed?.version !== 1 ||
-    !parsed.entries ||
-    typeof parsed.entries !== "object" ||
-    Array.isArray(parsed.entries) ||
-    typeof parsed.signature !== "string" ||
-    !/^[a-f0-9]{64}$/i.test(parsed.signature)
-  ) {
-    await sendDiscord(
-      webhook,
-      "File integrity alert: baseline format is invalid.",
-    );
-    throw new Error("Integrity baseline has an unsupported format.");
-  }
+async function validateBaselineFormat(parsed, webhook) {
+  const valid =
+    parsed?.version === 1 &&
+    parsed.entries &&
+    typeof parsed.entries === "object" &&
+    !Array.isArray(parsed.entries) &&
+    typeof parsed.signature === "string" &&
+    /^[a-f0-9]{64}$/i.test(parsed.signature);
+  if (valid) return;
 
-  if (!verifyBaselineSignature(parsed, signingKey)) {
-    await sendDiscord(
-      webhook,
-      "File integrity alert: baseline signature is invalid.",
-    );
-    throw new Error("Integrity baseline signature verification failed.");
-  }
+  await sendDiscord(
+    webhook,
+    "File integrity alert: baseline format is invalid.",
+  );
+  throw new Error("Integrity baseline has an unsupported format.");
+}
+
+async function verifyTrustedBaseline(parsed, signingKey, webhook) {
+  if (verifyBaselineSignature(parsed, signingKey)) return;
+
+  await sendDiscord(
+    webhook,
+    "File integrity alert: baseline signature is invalid.",
+  );
+  throw new Error("Integrity baseline signature verification failed.");
+}
+
+async function loadTrustedBaseline(webhook) {
+  const raw = await readBaselineFile(webhook);
+  const signingKey = await requireBaselineSigningKey(webhook);
+  const parsed = await parseBaseline(raw, webhook);
+  await validateBaselineFormat(parsed, webhook);
+  await verifyTrustedBaseline(parsed, signingKey, webhook);
 
   return {
     entries: parsed.entries,
@@ -275,85 +362,92 @@ function readInterval() {
   return Math.min(300_000, Math.max(5_000, value));
 }
 
+function errorMessage(error) {
+  return error instanceof Error ? error.message : "unknown error";
+}
+
+async function sendMonitorMessage(webhook, message, failureMessage) {
+  try {
+    await sendDiscord(webhook, message);
+    return true;
+  } catch (error) {
+    if (failureMessage) {
+      console.error(failureMessage, errorMessage(error));
+    }
+    return false;
+  }
+}
+
+async function updateBaselineAlert(webhook, baseline, wasAlerted) {
+  const digest = await hashFile(baselinePath).catch(() => null);
+  const isChanged = digest !== baseline.digest;
+  if (isChanged === wasAlerted) return wasAlerted;
+
+  const message = isChanged
+    ? "File integrity alert: the baseline file changed or went missing while the monitor was running."
+    : "File integrity restored: the baseline matches its trusted digest again.";
+  const failureMessage = isChanged
+    ? "Could not send a baseline integrity alert:"
+    : "Could not send a baseline restoration message:";
+  const sent = await sendMonitorMessage(webhook, message, failureMessage);
+  return sent ? isChanged : wasAlerted;
+}
+
+async function recoverScanAlert(webhook, wasAlerted) {
+  if (!wasAlerted) return false;
+  const sent = await sendMonitorMessage(
+    webhook,
+    "File integrity monitor recovered: workspace scans are working again.",
+    "Could not send a scan-recovery message:",
+  );
+  return !sent;
+}
+
+async function reportScanFailure(webhook, error, wasAlerted) {
+  console.error("File integrity scan failed:", errorMessage(error));
+  if (wasAlerted) return true;
+  return sendMonitorMessage(
+    webhook,
+    "File integrity alert: a workspace scan failed; check the monitor log.",
+  );
+}
+
+function waitForNextScan(intervalMs) {
+  return new Promise((resolvePromise) =>
+    setTimeout(resolvePromise, intervalMs),
+  );
+}
+
 export async function notifyChanges(
   webhook,
   changes,
   previousIssues,
   deliver = sendDiscord,
 ) {
-  const currentIssues = new Map();
-  for (const change of changes) {
-    const key = issueFingerprint(change);
-    currentIssues.set(key, change);
-  }
-
-  const nextIssues = new Map();
-  const notifications = [];
-  for (const [key, issue] of currentIssues) {
-    if (previousIssues.has(key)) {
-      nextIssues.set(key, issue);
-    } else {
-      notifications.push({
-        type: "new",
-        issue,
-        message: `File integrity alert: ${issueLabel(issue)} \`${safePath(issue.path)}\`.`,
-      });
-    }
-  }
-  for (const [key, issue] of previousIssues) {
-    if (!currentIssues.has(key)) {
-      notifications.push({
-        type: "restored",
-        issue,
-        message: `File integrity restored: \`${safePath(issue.path)}\` matches the approved baseline again.`,
-      });
-    }
-  }
-
-  const batches = [];
-  let batch = [];
-  let batchLength = 0;
-  for (const item of notifications) {
-    if (batch.length && batchLength + item.message.length + 1 > 1_700) {
-      batches.push(batch);
-      batch = [];
-      batchLength = 0;
-    }
-    batch.push(item);
-    batchLength += item.message.length + 1;
-  }
-  if (batch.length) batches.push(batch);
-
+  const { nextIssues, notifications } = classifyNotifications(
+    changes,
+    previousIssues,
+  );
   let notificationIndex = 0;
-  for (const currentBatch of batches) {
-    const index = notificationIndex;
-    const currentEnd = index + currentBatch.length;
-    notificationIndex = currentEnd;
-    const message = currentBatch.map((item) => item.message).join("\n");
+
+  for (const batch of batchNotifications(notifications)) {
+    const notificationEnd = notificationIndex + batch.length;
+    const message = batch.map((item) => item.message).join("\n");
     try {
       await deliver(webhook, message);
-      for (const item of currentBatch) {
-        if (item.type === "new") {
-          nextIssues.set(issueFingerprint(item.issue), item.issue);
-        }
-      }
+      addNewIssues(nextIssues, batch);
     } catch (error) {
       console.error(
         "Could not send a file-integrity alert:",
         error instanceof Error ? error.message : "unknown error",
       );
-      for (const item of currentBatch) {
-        if (item.type === "restored") {
-          nextIssues.set(issueFingerprint(item.issue), item.issue);
-        }
-      }
-      for (const item of notifications.slice(currentEnd)) {
-        if (item.type === "restored") {
-          nextIssues.set(issueFingerprint(item.issue), item.issue);
-        }
-      }
+      retainUndeliveredRestorations(nextIssues, [
+        ...batch,
+        ...notifications.slice(notificationEnd),
+      ]);
       return nextIssues;
     }
+    notificationIndex = notificationEnd;
   }
 
   return nextIssues;
@@ -368,20 +462,15 @@ export async function runMonitor({
     throw new Error(`${webhookEnv} is not configured in this workflow.`);
   }
   const baseline = await loadTrustedBaseline(webhook);
+  const fileCount = Object.keys(baseline.entries).length;
   console.log(
-    `File integrity monitor active: ${Object.keys(baseline.entries).length} files, polling every ${intervalMs} ms.`,
+    `File integrity monitor active: ${fileCount} files, polling every ${intervalMs} ms.`,
   );
-  try {
-    await sendDiscord(
-      webhook,
-      `File integrity monitor started: ${Object.keys(baseline.entries).length} files are covered.`,
-    );
-  } catch (error) {
-    console.error(
-      "Could not send the monitor-started message:",
-      error instanceof Error ? error.message : "unknown error",
-    );
-  }
+  await sendMonitorMessage(
+    webhook,
+    `File integrity monitor started: ${fileCount} files are covered.`,
+    "Could not send the monitor-started message:",
+  );
 
   let activeFileIssues = new Map();
   let baselineAlerted = false;
@@ -398,77 +487,27 @@ export async function runMonitor({
       const actual = await scanFiles();
       const changes = compareSnapshots(baseline.entries, actual);
       onScan(changes, actual);
-      const baselineDigestNow = await hashFile(baselinePath).catch(() => null);
-      const baselineChanged = baselineDigestNow !== baseline.digest;
-      if (baselineChanged && !baselineAlerted) {
-        try {
-          await sendDiscord(
-            webhook,
-            "File integrity alert: the baseline file changed or went missing while the monitor was running.",
-          );
-          baselineAlerted = true;
-        } catch (error) {
-          console.error(
-            "Could not send a baseline integrity alert:",
-            error instanceof Error ? error.message : "unknown error",
-          );
-        }
-      } else if (!baselineChanged && baselineAlerted) {
-        try {
-          await sendDiscord(
-            webhook,
-            "File integrity restored: the baseline matches its trusted digest again.",
-          );
-          baselineAlerted = false;
-        } catch (error) {
-          console.error(
-            "Could not send a baseline restoration message:",
-            error instanceof Error ? error.message : "unknown error",
-          );
-        }
-      }
-
-      if (scanFailureAlerted) {
-        try {
-          await sendDiscord(
-            webhook,
-            "File integrity monitor recovered: workspace scans are working again.",
-          );
-          scanFailureAlerted = false;
-        } catch (error) {
-          console.error(
-            "Could not send a scan-recovery message:",
-            error instanceof Error ? error.message : "unknown error",
-          );
-        }
-      }
+      baselineAlerted = await updateBaselineAlert(
+        webhook,
+        baseline,
+        baselineAlerted,
+      );
+      scanFailureAlerted = await recoverScanAlert(webhook, scanFailureAlerted);
       activeFileIssues = await notifyChanges(
         webhook,
         changes,
         activeFileIssues,
       );
     } catch (error) {
-      console.error(
-        "File integrity scan failed:",
-        error instanceof Error ? error.message : "unknown error",
+      scanFailureAlerted = await reportScanFailure(
+        webhook,
+        error,
+        scanFailureAlerted,
       );
-      if (!scanFailureAlerted) {
-        try {
-          await sendDiscord(
-            webhook,
-            "File integrity alert: a workspace scan failed; check the monitor log.",
-          );
-          scanFailureAlerted = true;
-        } catch {
-          // Keep the process alive and retry the next scan.
-        }
-      }
     }
 
     if (!stopped) {
-      await new Promise((resolvePromise) =>
-        setTimeout(resolvePromise, intervalMs),
-      );
+      await waitForNextScan(intervalMs);
     }
   }
 }

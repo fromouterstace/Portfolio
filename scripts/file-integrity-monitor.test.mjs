@@ -118,6 +118,45 @@ test("large alerts stay under Discord's content limit", async () => {
   assert.ok(messages.every((message) => !message.includes("x".repeat(301))));
 });
 
+test("retries new alerts when Discord delivery fails", async () => {
+  const changes = [{ kind: "new", path: "src/New.tsx" }];
+  const failed = await notifyChanges("test", changes, new Map(), async () => {
+    throw new Error("temporary delivery failure");
+  });
+
+  assert.equal(failed.size, 0);
+
+  const sent = [];
+  const retried = await notifyChanges(
+    "test",
+    changes,
+    failed,
+    async (_webhook, message) => sent.push(message),
+  );
+  assert.equal(retried.size, 1);
+  assert.match(sent[0], /src\/New\.tsx/);
+});
+
+test("retries restoration alerts when Discord delivery fails", async () => {
+  const path = "src/Restored.tsx";
+  const active = new Map([[`changed:${path}`, { kind: "changed", path }]]);
+  const failed = await notifyChanges("test", [], active, async () => {
+    throw new Error("temporary delivery failure");
+  });
+
+  assert.deepEqual([...failed], [...active]);
+
+  const sent = [];
+  const restored = await notifyChanges(
+    "test",
+    [],
+    failed,
+    async (_webhook, message) => sent.push(message),
+  );
+  assert.equal(restored.size, 0);
+  assert.match(sent[0], /File integrity restored/);
+});
+
 test("generated and local-secret paths are excluded from the scan", async () => {
   const root = await mkdtemp(join(tmpdir(), "integrity-ignored-"));
   try {

@@ -28,94 +28,95 @@ function repositoryName(event) {
   return safeText(event?.repository?.full_name, 100);
 }
 
-export function buildGitHubAlert(eventName, event) {
-  const repository = repositoryName(event);
-  if (eventName === "workflow_run") {
-    const run = event?.workflow_run;
-    const conclusion = safeText(run?.conclusion, 32);
-    if (!run || conclusion === "success" || conclusion === "unknown")
-      return null;
-    const url = safeGitHubUrl(run.html_url);
-    return [
-      "GitHub Actions run failed",
-      `Repository: ${repository}`,
-      `Workflow: ${safeText(run.name)}`,
-      `Conclusion: ${conclusion}`,
-      `Branch: ${safeText(run.head_branch, 90)}`,
-      url ? `Run: ${url}` : undefined,
-    ]
-      .filter(Boolean)
-      .join("\n")
-      .slice(0, 1_700);
+function formatAlert(lines) {
+  return lines.filter(Boolean).join("\n").slice(0, 1_700);
+}
+
+function workflowRunAlert(event, repository) {
+  const run = event?.workflow_run;
+  const conclusion = safeText(run?.conclusion, 32);
+  if (!run || conclusion === "success" || conclusion === "unknown") return null;
+
+  const url = safeGitHubUrl(run.html_url);
+  return formatAlert([
+    "GitHub Actions run failed",
+    `Repository: ${repository}`,
+    `Workflow: ${safeText(run.name)}`,
+    `Conclusion: ${conclusion}`,
+    `Branch: ${safeText(run.head_branch, 90)}`,
+    url ? `Run: ${url}` : undefined,
+  ]);
+}
+
+function dependabotPullRequestAlert(event, repository) {
+  const pullRequest = event?.pull_request;
+  const headBranch = pullRequest?.head?.ref;
+  const supportedActions = ["opened", "reopened", "synchronize"];
+  if (
+    !pullRequest ||
+    !supportedActions.includes(event?.action) ||
+    typeof headBranch !== "string" ||
+    !headBranch.startsWith("dependabot/")
+  ) {
+    return null;
   }
 
-  if (eventName === "pull_request") {
-    const pullRequest = event?.pull_request;
-    const action = event?.action;
-    const headBranch = pullRequest?.head?.ref;
-    if (
-      !pullRequest ||
-      !["opened", "reopened", "synchronize"].includes(action) ||
-      typeof headBranch !== "string" ||
-      !headBranch.startsWith("dependabot/")
-    ) {
-      return null;
-    }
-    const url = safeGitHubUrl(pullRequest.html_url);
-    return [
-      "Dependabot pull request",
-      `Repository: ${repository}`,
-      `Title: ${safeText(pullRequest.title)}`,
-      `Branch: ${safeText(headBranch, 100)}`,
-      url ? `Pull request: ${url}` : undefined,
-    ]
-      .filter(Boolean)
-      .join("\n")
-      .slice(0, 1_700);
-  }
+  const url = safeGitHubUrl(pullRequest.html_url);
+  return formatAlert([
+    "Dependabot pull request",
+    `Repository: ${repository}`,
+    `Title: ${safeText(pullRequest.title)}`,
+    `Branch: ${safeText(headBranch, 100)}`,
+    url ? `Pull request: ${url}` : undefined,
+  ]);
+}
 
-  if (eventName === "push") {
-    const changedPaths = new Set();
-    for (const commit of Array.isArray(event?.commits) ? event.commits : []) {
-      for (const key of ["added", "modified", "removed"]) {
-        for (const path of Array.isArray(commit?.[key]) ? commit[key] : []) {
-          if (
-            typeof path === "string" &&
-            path.startsWith(".github/workflows/")
-          ) {
-            changedPaths.add(path);
-          }
+function changedWorkflowPaths(event) {
+  const changedPaths = new Set();
+  const commits = Array.isArray(event?.commits) ? event.commits : [];
+  for (const commit of commits) {
+    for (const key of ["added", "modified", "removed"]) {
+      const paths = Array.isArray(commit?.[key]) ? commit[key] : [];
+      for (const path of paths) {
+        if (typeof path === "string" && path.startsWith(".github/workflows/")) {
+          changedPaths.add(path);
         }
       }
     }
-    if (!changedPaths.size) return null;
-    const compareUrl = safeGitHubUrl(event?.compare);
-    return [
-      "GitHub Actions workflow files changed",
-      `Repository: ${repository}`,
-      `Branch: ${safeText(String(event?.ref ?? "").replace(/^refs\/heads\//, ""), 90)}`,
-      `Changed workflow files: ${changedPaths.size}`,
-      compareUrl ? `Compare: ${compareUrl}` : undefined,
-    ]
-      .filter(Boolean)
-      .join("\n")
-      .slice(0, 1_700);
   }
-
-  return null;
+  return changedPaths;
 }
 
-export async function sendGitHubEventAlert({
-  eventName = process.env.GITHUB_EVENT_NAME,
-  eventPath = process.env.GITHUB_EVENT_PATH,
-  webhook = process.env.DISCORD_GITHUB_WEBHOOK,
-  fetcher = fetch,
-} = {}) {
-  if (!eventName || !eventPath || !webhook) {
-    throw new Error(
-      "GitHub event name, event file, and Discord webhook must be configured.",
-    );
+function workflowFilesAlert(event, repository) {
+  const paths = changedWorkflowPaths(event);
+  if (!paths.size) return null;
+
+  const compareUrl = safeGitHubUrl(event?.compare);
+  const branch = String(event?.ref ?? "").replace(/^refs\/heads\//, "");
+  return formatAlert([
+    "GitHub Actions workflow files changed",
+    `Repository: ${repository}`,
+    `Branch: ${safeText(branch, 90)}`,
+    `Changed workflow files: ${paths.size}`,
+    compareUrl ? `Compare: ${compareUrl}` : undefined,
+  ]);
+}
+
+export function buildGitHubAlert(eventName, event) {
+  const repository = repositoryName(event);
+  switch (eventName) {
+    case "workflow_run":
+      return workflowRunAlert(event, repository);
+    case "pull_request":
+      return dependabotPullRequestAlert(event, repository);
+    case "push":
+      return workflowFilesAlert(event, repository);
+    default:
+      return null;
   }
+}
+
+function validateDiscordWebhook(webhook) {
   let url;
   try {
     url = new URL(webhook);
@@ -129,6 +130,21 @@ export async function sendGitHubEventAlert({
   ) {
     throw new Error("Discord webhook must use an approved Discord HTTPS host.");
   }
+  return url;
+}
+
+export async function sendGitHubEventAlert({
+  eventName = process.env.GITHUB_EVENT_NAME,
+  eventPath = process.env.GITHUB_EVENT_PATH,
+  webhook = process.env.DISCORD_GITHUB_WEBHOOK,
+  fetcher = fetch,
+} = {}) {
+  if (!eventName || !eventPath || !webhook) {
+    throw new Error(
+      "GitHub event name, event file, and Discord webhook must be configured.",
+    );
+  }
+  const url = validateDiscordWebhook(webhook);
 
   const event = JSON.parse(await readFile(eventPath, "utf8"));
   const content = buildGitHubAlert(eventName, event);
