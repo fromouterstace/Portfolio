@@ -115,7 +115,7 @@ export default function EtchCaseStudy() {
           src={etchPreview}
           alt="Etch logo with the tagline Your business, unsiloed"
         />
-        <span>Etch, an ERP for the natural stone industry</span>
+        <span>Etch, an Operating System for the natural stone industry</span>
         <Plus aria-hidden="true" />
       </summary>
 

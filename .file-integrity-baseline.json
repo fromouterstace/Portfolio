@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T15:32:46.447Z",
+  "createdAt": "2026-12-30T15:42:39.667Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -743,7 +743,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/EtchCaseStudy.tsx": {
-      "sha256": "f89291b4baa8e5ce25e9e84d82bc117c8efc1dca4440cf5214fb55668047d6ad",
+      "sha256": "1d2e9bd0823570b1f04443a03a7f981bcc0f13c0295288a889190906ad6f0676",
       "mode": 420
     },
     "artifacts/portfolio/src/hooks/use-mobile.tsx": {
@@ -951,5 +951,5 @@
       "mode": 420
     }
   },
-  "signature": "40cb95e9ed63091b5f4a089dd5ced4742e3026a675c7df99f013051935c6595e"
+  "signature": "1e34c12157723649abf100aadb2471d38087d534ee1f23207b4524254078f7d1"
 }
