@@ -32,15 +32,6 @@ const researchFindings = [
   },
 ];
 
-const saleSteps = [
-  ["Excel", "Build the order and send it to the customer"],
-  ["Payment tool", "Send a separate link for the deposit or full amount"],
-  ["Screenshot", "Capture the receipt after payment"],
-  ["Email", "Attach the receipt, order, slab locations, and packing list"],
-  ["Manual check", "Wait for a colleague to confirm the price and approve"],
-  ["Handoff", "Arrange delivery or pickup"],
-];
-
 const productFlow = [
   {
     title: "Data integrity",
@@ -196,22 +187,6 @@ export default function EtchCaseStudy() {
             </blockquote>
           ))}
         </div>
-
-        <h3>What one sale took</h3>
-        <p>
-          The sales rep walked through a sale where the order, payment, and slab
-          location never sat in the same place.
-        </p>
-        <ol className="etch-flow">
-          {saleSteps.map(([tool, action], index) => (
-            <li key={tool}>
-              <small>
-                0{index + 1} / {tool}
-              </small>
-              <p>{action}</p>
-            </li>
-          ))}
-        </ol>
 
         <h3>Designed a business OS by standardizing the product journey</h3>
         <p>
