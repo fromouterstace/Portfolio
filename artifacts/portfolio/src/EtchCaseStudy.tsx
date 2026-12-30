@@ -208,10 +208,10 @@ export default function EtchCaseStudy() {
           ))}
         </ol>
 
-        <h3>Design the full path, not just the CRM</h3>
+        <h3>Designed a business OS by standardizing the product journey</h3>
         <p>
-          The product design connected the steps that purchasing, inventory, and
-          sales needed to trust a quote.
+          Standardizing the product journey with a repeatable process empowers
+          the crossfunctional synchronization of <i>teams</i> not silos.
         </p>
         <div className="etch-capabilities">
           {productFlow.map((step) => (
