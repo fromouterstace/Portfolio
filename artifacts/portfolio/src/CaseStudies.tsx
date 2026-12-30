@@ -1,10 +1,10 @@
 import { Plus } from "lucide-react";
 import { trackEvent } from "./lib/analytics";
+import Bars, { type Bar } from "./Bars";
 import EtchCaseStudy from "./EtchCaseStudy";
+import SkunkworksCaseStudy from "./SkunkworksCaseStudy";
 
 const logo = import.meta.env.BASE_URL + "images/greengenta_indiegogo.webp";
-
-type Bar = { label: string; value: number; text: string };
 
 const closeRate: Bar[] = [
   { label: "2021, before me", value: 28, text: "28%" },
@@ -63,21 +63,6 @@ const results: { title: string; note: string; bars: Bar[] }[] = [
     ],
   },
 ];
-
-function Bars({ title, bars }: { title: string; bars: Bar[] }) {
-  const max = Math.max(...bars.map((b) => b.value));
-  return (
-    <ul className="bars" aria-label={title}>
-      {bars.map((b) => (
-        <li key={b.label}>
-          <span>{b.label}</span>
-          <i style={{ width: (b.value / max) * 100 + "%" }} />
-          <strong>{b.text}</strong>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function CaseStudies() {
   return (
@@ -218,6 +203,7 @@ export default function CaseStudies() {
           or endorsed by Indiegogo.
         </p>
       </details>
+      <SkunkworksCaseStudy />
     </section>
   );
 }

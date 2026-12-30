@@ -736,6 +736,10 @@ footer .actions {
   object-fit: contain;
   background: #fff;
 }
+.case-skunk > summary img {
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+}
 .case summary span {
   font-size: inherit;
 }

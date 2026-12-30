@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T05:08:53.609Z",
+  "createdAt": "2026-12-30T05:23:49.924Z",
   "entries": {
+    ".config/chromium/Crash Reports/settings.dat": {
+      "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
+      "mode": 384
+    },
     ".github/workflows/github-alerts.yml": {
       "sha256": "9617daea3c5b106febc1f893b3156581fee41ae9b6ab9a426a6f1dc87e315f1d",
       "mode": 420
@@ -478,6 +482,10 @@
       "sha256": "aaf6cfaa2c9f881e8eb15bdc26b0fd101d5e50d08a642600e85b9c6a8622419a",
       "mode": 420
     },
+    "artifacts/portfolio/public/images/skunkworks.webp": {
+      "sha256": "d18a92a079cf6953d1c852265548448ffd08aa462d770301cbf58f60a4ce7a96",
+      "mode": 420
+    },
     "artifacts/portfolio/public/robots.txt": {
       "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
       "mode": 420
@@ -490,8 +498,12 @@
       "sha256": "1fb55ef03faec5c172bbaef9a206c865e503e913f8d0e04753e443b861650c70",
       "mode": 420
     },
+    "artifacts/portfolio/src/Bars.tsx": {
+      "sha256": "823e273bfdc908a5988db2a2b8db5ad6de3771562a675fc6d958c1a210d4c5b6",
+      "mode": 420
+    },
     "artifacts/portfolio/src/CaseStudies.tsx": {
-      "sha256": "e40bf114d2e02d546ce636082af62c2ff21a99c7d4f2a22696674d41f6a2116d",
+      "sha256": "49f0f897a43889eb90eaf93d6892675833621f3cb78aba58606d70132ca2331a",
       "mode": 420
     },
     "artifacts/portfolio/src/components/error-boundary.tsx": {
@@ -735,7 +747,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/index.css": {
-      "sha256": "a81171b5c32a72f670d626326c789e217a6bc33112e51d36cddc44bcb7803d60",
+      "sha256": "16ebfb6e9e63975df7a9d3ef0e76471cb68aed003b5d87d5c77a8d4e2b697d4a",
       "mode": 420
     },
     "artifacts/portfolio/src/lib/analytics.ts": {
@@ -768,6 +780,10 @@
     },
     "artifacts/portfolio/src/pages/not-found.tsx": {
       "sha256": "e710e307a09c1c387bab01016541f358d64f8610e0495a3c80074c55ce87125d",
+      "mode": 420
+    },
+    "artifacts/portfolio/src/SkunkworksCaseStudy.tsx": {
+      "sha256": "18c5c0962af3b008a4086021049ded5320fe82e1d37253d29572ef0b4bd0712a",
       "mode": 420
     },
     "artifacts/portfolio/tsconfig.json": {
@@ -927,5 +943,5 @@
       "mode": 420
     }
   },
-  "signature": "8c243dccb88ae40159699c8ad3d038648925635446cf186b11f7b4352f18a882"
+  "signature": "8a726faf7affa4334f36cfcbae48fbb5a8fc9ab86a1f4ceb46682cc0d9ef34cf"
 }
