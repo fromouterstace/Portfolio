@@ -96,7 +96,7 @@ export default function CaseStudies() {
         }}
       >
         <summary>
-          We doubled the close rate in one quarter.
+          Doubling the close rate as Interim Director at Indiegogo
           <Plus />
         </summary>
         <div className="split">
