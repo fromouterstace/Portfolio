@@ -15,13 +15,13 @@ const researchFindings = [
     role: "The sales rep",
     quote: "“The more of those we could combine into our CRM would be ideal.”",
     detail:
-      "He wanted to walk the showroom with a customer and send an invoice from his phone within minutes.",
+      "They wanted to walk the showroom with a customer and send an invoice from their phone within minutes.",
   },
   {
     role: "The purchasing manager",
     quote: "“That would help me a lot, to be honest.”",
     detail:
-      "She kept container tracking in a spreadsheet, documents in order folders, checked carrier sites weekly, then re-entered the details when stone arrived.",
+      "They kept container tracking in a spreadsheet, documents in order folders, checked carrier sites weekly, then re-entered the details when stone arrived.",
   },
   {
     role: "The inventory and payments lead",
@@ -75,14 +75,14 @@ const scopeChanges = [
       "The purchasing manager flagged freight and tariffs. Full landed cost went onto the build list.",
   },
   {
-    title: "She needed slabs, not just bundles",
+    title: "They needed slabs, not just bundles",
     detail:
       "By the December demo, a packing list mapped each slab to its order.",
   },
   {
-    title: "Her work starts before the invoice",
+    title: "Their work starts before the invoice",
     detail:
-      "She opens an order while booking the container, so container building went onto the build list.",
+      "They open an order while booking the container, so container building went onto the build list.",
   },
   {
     title: "Aging orders needed to surface",
