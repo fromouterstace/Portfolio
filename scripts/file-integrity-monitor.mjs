@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { createReadStream } from "node:fs";
 import {
   lstat,
@@ -12,8 +12,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptPath = fileURLToPath(import.meta.url);
 export const workspaceRoot = resolve(dirname(scriptPath), "..");
-export const baselinePath = join(workspaceRoot, ".file-integrity-baseline.json");
-const baselineDigestEnv = "FILE_INTEGRITY_BASELINE_SHA256";
+export const baselinePath = join(
+  workspaceRoot,
+  ".file-integrity-baseline.json",
+);
+const baselineKeyEnv = "SESSION_SECRET";
 const webhookEnv = "DISCORD_ALERTS_WEBHOOK";
 const defaultIntervalMs = 15_000;
 const ignoredDirectories = new Set([
@@ -42,6 +45,32 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+function signBaseline(value, key) {
+  return createHmac("sha256", key)
+    .update("workspace-file-integrity-baseline:v1\0")
+    .update(value)
+    .digest("hex");
+}
+
+export function verifyBaselineSignature(parsed, signingKey) {
+  if (
+    typeof parsed?.signature !== "string" ||
+    !/^[a-f0-9]{64}$/i.test(parsed.signature) ||
+    !signingKey
+  ) {
+    return false;
+  }
+  const { signature, ...payload } = parsed;
+  const expectedSignature = signBaseline(
+    JSON.stringify(payload, null, 2),
+    signingKey,
+  );
+  return timingSafeEqual(
+    Buffer.from(signature, "hex"),
+    Buffer.from(expectedSignature, "hex"),
+  );
+}
+
 function ignoredFile(name) {
   return ignoredFiles.some((pattern) => pattern.test(name));
 }
@@ -62,10 +91,7 @@ async function fingerprint(path) {
   return { sha256: await hashFile(path), mode };
 }
 
-export async function scanFiles(
-  root = workspaceRoot,
-  manifest = baselinePath,
-) {
+export async function scanFiles(root = workspaceRoot, manifest = baselinePath) {
   const absoluteRoot = resolve(root);
   const absoluteManifest = resolve(manifest);
   const files = {};
@@ -80,7 +106,9 @@ export async function scanFiles(
 
       const absolutePath = join(directory, entry.name);
       if (resolve(absolutePath) === absoluteManifest) continue;
-      const relativePath = relative(absoluteRoot, absolutePath).split(sep).join("/");
+      const relativePath = relative(absoluteRoot, absolutePath)
+        .split(sep)
+        .join("/");
 
       if (entry.isDirectory()) {
         await visit(absolutePath);
@@ -116,17 +144,22 @@ export function compareSnapshots(expected, actual) {
 export async function createBaseline(
   root = workspaceRoot,
   manifest = baselinePath,
+  signingKey = process.env[baselineKeyEnv],
 ) {
+  if (!signingKey) {
+    throw new Error(
+      `${baselineKeyEnv} is required to sign the integrity baseline.`,
+    );
+  }
   const entries = await scanFiles(root, manifest);
-  const contents = JSON.stringify(
-    { version: 1, createdAt: new Date().toISOString(), entries },
-    null,
-    2,
-  );
-  await writeFile(manifest, contents + "\n", { mode: 0o600 });
+  const payload = { version: 1, createdAt: new Date().toISOString(), entries };
+  const canonicalPayload = JSON.stringify(payload, null, 2);
+  const signature = signBaseline(canonicalPayload, signingKey);
+  const contents = JSON.stringify({ ...payload, signature }, null, 2) + "\n";
+  await writeFile(manifest, contents, { mode: 0o600 });
   return {
     count: Object.keys(entries).length,
-    sha256: sha256(contents + "\n"),
+    sha256: sha256(contents),
   };
 }
 
@@ -172,33 +205,34 @@ async function loadTrustedBaseline(webhook) {
   try {
     raw = await readFile(baselinePath);
   } catch {
-    await sendDiscord(webhook, "File integrity alert: baseline file is missing.");
-    throw new Error("Integrity baseline is missing; regenerate it deliberately.");
-  }
-
-  const expectedDigest = process.env[baselineDigestEnv]?.trim().toLowerCase();
-  if (!/^[a-f0-9]{64}$/.test(expectedDigest ?? "")) {
     await sendDiscord(
       webhook,
-      `File integrity alert: ${baselineDigestEnv} is missing or invalid; monitoring did not start.`,
+      "File integrity alert: baseline file is missing.",
     );
-    throw new Error(`${baselineDigestEnv} must contain the baseline SHA-256.`);
+    throw new Error(
+      "Integrity baseline is missing; regenerate it deliberately.",
+    );
   }
 
-  const actualDigest = sha256(raw);
-  if (actualDigest !== expectedDigest) {
+  const signingKey = process.env[baselineKeyEnv];
+  if (!signingKey) {
     await sendDiscord(
       webhook,
-      `File integrity alert: baseline digest does not match ${baselineDigestEnv}; monitoring did not start.`,
+      `File integrity alert: ${baselineKeyEnv} is unavailable; monitoring did not start.`,
     );
-    throw new Error("Integrity baseline does not match its trusted environment digest.");
+    throw new Error(
+      `${baselineKeyEnv} is required to verify the integrity baseline.`,
+    );
   }
 
   let parsed;
   try {
     parsed = JSON.parse(raw.toString("utf8"));
   } catch {
-    await sendDiscord(webhook, "File integrity alert: baseline file is invalid JSON.");
+    await sendDiscord(
+      webhook,
+      "File integrity alert: baseline file is invalid JSON.",
+    );
     throw new Error("Integrity baseline is not valid JSON.");
   }
 
@@ -206,21 +240,37 @@ async function loadTrustedBaseline(webhook) {
     parsed?.version !== 1 ||
     !parsed.entries ||
     typeof parsed.entries !== "object" ||
-    Array.isArray(parsed.entries)
+    Array.isArray(parsed.entries) ||
+    typeof parsed.signature !== "string" ||
+    !/^[a-f0-9]{64}$/i.test(parsed.signature)
   ) {
-    await sendDiscord(webhook, "File integrity alert: baseline format is invalid.");
+    await sendDiscord(
+      webhook,
+      "File integrity alert: baseline format is invalid.",
+    );
     throw new Error("Integrity baseline has an unsupported format.");
+  }
+
+  if (!verifyBaselineSignature(parsed, signingKey)) {
+    await sendDiscord(
+      webhook,
+      "File integrity alert: baseline signature is invalid.",
+    );
+    throw new Error("Integrity baseline signature verification failed.");
   }
 
   return {
     entries: parsed.entries,
-    digest: actualDigest,
+    digest: sha256(raw),
     createdAt: parsed.createdAt,
   };
 }
 
 function readInterval() {
-  const value = Number.parseInt(process.env.FILE_INTEGRITY_INTERVAL_MS ?? "", 10);
+  const value = Number.parseInt(
+    process.env.FILE_INTEGRITY_INTERVAL_MS ?? "",
+    10,
+  );
   if (!Number.isFinite(value)) return defaultIntervalMs;
   return Math.min(300_000, Math.max(5_000, value));
 }
@@ -365,7 +415,10 @@ export async function runMonitor({
         }
       } else if (!baselineChanged && baselineAlerted) {
         try {
-          await sendDiscord(webhook, "File integrity restored: the baseline matches its trusted digest again.");
+          await sendDiscord(
+            webhook,
+            "File integrity restored: the baseline matches its trusted digest again.",
+          );
           baselineAlerted = false;
         } catch (error) {
           console.error(
@@ -377,7 +430,10 @@ export async function runMonitor({
 
       if (scanFailureAlerted) {
         try {
-          await sendDiscord(webhook, "File integrity monitor recovered: workspace scans are working again.");
+          await sendDiscord(
+            webhook,
+            "File integrity monitor recovered: workspace scans are working again.",
+          );
           scanFailureAlerted = false;
         } catch (error) {
           console.error(
@@ -386,7 +442,11 @@ export async function runMonitor({
           );
         }
       }
-      activeFileIssues = await notifyChanges(webhook, changes, activeFileIssues);
+      activeFileIssues = await notifyChanges(
+        webhook,
+        changes,
+        activeFileIssues,
+      );
     } catch (error) {
       console.error(
         "File integrity scan failed:",
@@ -394,7 +454,10 @@ export async function runMonitor({
       );
       if (!scanFailureAlerted) {
         try {
-          await sendDiscord(webhook, "File integrity alert: a workspace scan failed; check the monitor log.");
+          await sendDiscord(
+            webhook,
+            "File integrity alert: a workspace scan failed; check the monitor log.",
+          );
           scanFailureAlerted = true;
         } catch {
           // Keep the process alive and retry the next scan.
@@ -403,7 +466,9 @@ export async function runMonitor({
     }
 
     if (!stopped) {
-      await new Promise((resolvePromise) => setTimeout(resolvePromise, intervalMs));
+      await new Promise((resolvePromise) =>
+        setTimeout(resolvePromise, intervalMs),
+      );
     }
   }
 }
@@ -412,7 +477,7 @@ async function main() {
   if (process.argv.includes("--baseline")) {
     const result = await createBaseline();
     console.log(
-      `Baseline created for ${result.count} files.\nSHA-256: ${result.sha256}\nSet ${baselineDigestEnv} to this digest in the shared environment before starting the monitor.`,
+      `Baseline created and signed for ${result.count} files using ${baselineKeyEnv}.`,
     );
     return;
   }
@@ -424,7 +489,9 @@ const isMain =
   pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
 if (isMain) {
   main().catch((error) => {
-    console.error(error instanceof Error ? error.message : "File monitor failed.");
+    console.error(
+      error instanceof Error ? error.message : "File monitor failed.",
+    );
     process.exitCode = 1;
   });
 }

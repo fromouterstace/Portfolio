@@ -3,9 +3,15 @@ import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import {
+  addClickjackingHeaders,
+  handleApiError,
+  monitorApiRequest,
+} from "./lib/security-monitor.js";
 
 const app: Express = express();
 
+app.use(addClickjackingHeaders);
 app.use(
   pinoHttp({
     logger,
@@ -26,9 +32,11 @@ app.use(
   }),
 );
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "256kb" }));
+app.use(express.urlencoded({ extended: false, limit: "256kb" }));
+app.use(monitorApiRequest);
 
 app.use("/api", router);
+app.use(handleApiError);
 
 export default app;

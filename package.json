@@ -9,7 +9,8 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "monitor:baseline": "node scripts/file-integrity-monitor.mjs --baseline",
     "monitor:files": "node scripts/file-integrity-monitor.mjs",
-    "test:integrity": "node --test scripts/file-integrity-monitor.test.mjs"
+    "test:integrity": "node --test scripts/file-integrity-monitor.test.mjs",
+    "test:security-alerts": "node --test scripts/github-event-alert.test.mjs && pnpm --filter @workspace/scripts exec tsx --test ../artifacts/api-server/src/lib/discord-alerts.test.ts ../artifacts/api-server/src/lib/security-monitor.test.ts"
   },
   "private": true,
   "dependencies": {

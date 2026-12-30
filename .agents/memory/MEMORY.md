@@ -1,0 +1,1 @@
+- [Integrity baseline trust](integrity-baseline-trust.md) — shared environment values may be stored in `.replit`; use a Replit Secret to sign file-integrity baselines.

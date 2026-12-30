@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -8,23 +8,50 @@ import {
   createBaseline,
   notifyChanges,
   scanFiles,
+  verifyBaselineSignature,
 } from "./file-integrity-monitor.mjs";
 
 test("baseline snapshots cover app files and the monitoring script", async () => {
   const root = await mkdtemp(join(tmpdir(), "integrity-baseline-"));
   try {
-    await mkdir(join(root, "artifacts", "portfolio", "src"), { recursive: true });
+    await mkdir(join(root, "artifacts", "portfolio", "src"), {
+      recursive: true,
+    });
     await mkdir(join(root, "scripts"), { recursive: true });
-    await writeFile(join(root, "artifacts", "portfolio", "src", "App.tsx"), "app");
-    await writeFile(join(root, "scripts", "file-integrity-monitor.mjs"), "monitor");
+    await writeFile(
+      join(root, "artifacts", "portfolio", "src", "App.tsx"),
+      "app",
+    );
+    await writeFile(
+      join(root, "scripts", "file-integrity-monitor.mjs"),
+      "monitor",
+    );
 
-    const result = await createBaseline(root, join(root, ".baseline.json"));
+    const result = await createBaseline(
+      root,
+      join(root, ".baseline.json"),
+      "test-signing-key",
+    );
     const snapshot = await scanFiles(root, join(root, ".baseline.json"));
+    const signedBaseline = JSON.parse(
+      await readFile(join(root, ".baseline.json"), "utf8"),
+    );
 
     assert.equal(result.count, 2);
     assert.ok(snapshot["artifacts/portfolio/src/App.tsx"]);
     assert.ok(snapshot["scripts/file-integrity-monitor.mjs"]);
     assert.ok(!snapshot[".baseline.json"]);
+    assert.equal(
+      verifyBaselineSignature(signedBaseline, "test-signing-key"),
+      true,
+    );
+    assert.equal(verifyBaselineSignature(signedBaseline, "wrong-key"), false);
+    signedBaseline.entries["scripts/file-integrity-monitor.mjs"].sha256 =
+      "tampered";
+    assert.equal(
+      verifyBaselineSignature(signedBaseline, "test-signing-key"),
+      false,
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -82,11 +109,8 @@ test("large alerts stay under Discord's content limit", async () => {
     path: `assets/${index}-` + "x".repeat(400),
   }));
 
-  await notifyChanges(
-    "test",
-    changes,
-    new Map(),
-    async (_webhook, message) => messages.push(message),
+  await notifyChanges("test", changes, new Map(), async (_webhook, message) =>
+    messages.push(message),
   );
 
   assert.ok(messages.length > 1);

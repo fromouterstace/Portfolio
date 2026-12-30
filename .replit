@@ -4,6 +4,21 @@ modules = ["nodejs-24", "python-base-3.13"]
 router = "application"
 deploymentTarget = "autoscale"
 
+[[deployment.responseHeaders]]
+path = "/*"
+name = "X-Frame-Options"
+value = "DENY"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Content-Security-Policy"
+value = "frame-ancestors 'none'"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "X-Content-Type-Options"
+value = "nosniff"
+
 [deployment.postBuild]
 args = ["pnpm", "store", "prune"]
 env = { "CI" = "true" }
@@ -42,4 +57,3 @@ timeoutMs = 20000
 [userenv]
 
 [userenv.shared]
-FILE_INTEGRITY_BASELINE_SHA256 = "cef50d2766263f879d2a9fed7ad9128fa95c980d19f1d9cc687bfad6eca80352"
