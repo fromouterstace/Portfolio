@@ -16,11 +16,19 @@ import {
 } from "lucide-react";
 import Metrics from "./Metrics";
 import Library from "./Library";
+import CaseStudies from "./CaseStudies";
 import { trackEvent } from "./lib/analytics";
 import { files, quotes, resume, urls } from "./data";
 const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
-const nav = ["Shipped", "Work", "Datasets", "Testimonials", "Resume"];
+const nav = [
+  "Shipped",
+  "Work",
+  "Case Studies",
+  "Datasets",
+  "Testimonials",
+  "Resume",
+];
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   { icon: Rocket, value: "$75M+", label: "Creator Impact" },
@@ -134,7 +142,14 @@ function Hero() {
             {nav.map((n) => (
               <a
                 key={n}
-                href={"#" + (n === "Datasets" ? "data" : n.toLowerCase())}
+                href={
+                  "#" +
+                  (n === "Datasets"
+                    ? "data"
+                    : n === "Case Studies"
+                      ? "cases"
+                      : n.toLowerCase())
+                }
                 onClick={() => {
                   trackEvent("nav_clicked", { section: n.toLowerCase() });
                   set(false);
@@ -542,13 +557,14 @@ function App() {
       <main>
         <Shipped />
         <Work />
+        <CaseStudies />
         <section id="performance">
           <Metrics />
         </section>
         <section id="data">
           <div className="wrap split" id="reviews">
             <div>
-              <small>04 / Open-source datasets</small>
+              <small>05 / Open-source datasets</small>
               <h2>
                 Check my math
                 <b />
@@ -582,7 +598,7 @@ function App() {
           </div>
         </section>
         <section className="wrap" id="testimonials">
-          <small>05 / Testimonials</small>
+          <small>06 / Testimonials</small>
           <h2>
             Don’t take my word for it
             <b />
@@ -608,7 +624,7 @@ function App() {
           ))}
         </section>
         <section className="wrap" id="resume">
-          <small>06 / Resume</small>
+          <small>07 / Resume</small>
           <h2>
             Stacy Bradford
             <b />
@@ -657,7 +673,7 @@ function App() {
         <div className="wrap">
           <div className="split">
             <div>
-              <small>07 / Contact</small>
+              <small>08 / Contact</small>
               <h2>
                 Get in touch
                 <b />
