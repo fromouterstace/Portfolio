@@ -54,9 +54,9 @@ const productFlow = [
       "Each slab is assigned an etchID and tracked across a repeatable 7 step journey per site from accounts payable to accounts receivable.",
   },
   {
-    title: "Set a starting price",
+    title: "Own Your Own Data",
     detail:
-      "Price by bundle or slab, starting from cost and the company’s standard markup.",
+      "Data is worth more than oil, and with etch. subscribers can rest easy knowing their data is proprietary.",
   },
   {
     title: "Business Reporting",
