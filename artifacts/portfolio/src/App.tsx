@@ -423,19 +423,47 @@ function Shipped() {
           <h3>Glyph</h3>
           <p className="tag">A sales email insights tool for DIY GTM.</p>
           <p>
-            <strong>The problem.</strong> What happens after you hit Send? And
-            how much of it can you honestly claim to know?
+            <strong>The problem.</strong> Knowing what happens after one presses
+            send isn’t a privilege reserved for marketing — sales need email
+            insights tools as well, and top solutions like{" "}
+            <a
+              href="https://outreach.io"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  link: "Outreach.io",
+                  domain: "outreach.io",
+                })
+              }
+            >
+              Outreach.io
+            </a>{" "}
+            are super expensive.
           </p>
           <p>
-            <strong>The build.</strong> Sales email tracking that lives inside
-            Gmail through a browser extension, without taking over the Send
-            button. Messages, contacts, link clicks and matched replies land in
-            one workspace, with calendar availability built in.
+            <strong>The build.</strong> Applied one’s builder mindset to develop
+            a sales email insight tool to empower DIY GTM motions. A browser
+            extension that gives users insight into email opens, clicks, and
+            replies.
           </p>
           <p>
-            <strong>The principle.</strong> A signal is not a certainty. Glyph
-            never passes off a pixel load as proof that a person read your
-            email.
+            <strong>The outcome.</strong> Enabled{" "}
+            <a
+              href="https://frevana.com"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  link: "Frevana",
+                  domain: "frevana.com",
+                })
+              }
+            >
+              Frevana
+            </a>
+            , an a16z and OpenAI backed startup based in Menlo Park, to quickly
+            test ICP experiments while trying to find product-market fit.
           </p>
           <div className="links">
             <Out url="https://glyph.rocks">Visit Glyph</Out>
