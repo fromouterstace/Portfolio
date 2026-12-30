@@ -352,6 +352,16 @@ summary em {
   color: #bcbec8;
   letter-spacing: 0;
 }
+summary q {
+  display: block;
+  max-width: 70ch;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #f4f2ea;
+}
 .quote {
   max-width: 760px;
   margin: 0 0 32px 74px;

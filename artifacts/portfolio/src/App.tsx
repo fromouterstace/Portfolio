@@ -595,7 +595,7 @@ function App() {
             Don’t take my word for it
             <b />
           </h2>
-          {quotes.map(([id, name, role, text]) => (
+          {quotes.map(([id, name, role, text, highlight]) => (
             <details
               key={id}
               onToggle={(e) => {
@@ -608,6 +608,7 @@ function App() {
                 <span>
                   {name}
                   <em>{role}</em>
+                  <q>{highlight}</q>
                 </span>
                 <Plus />
               </summary>

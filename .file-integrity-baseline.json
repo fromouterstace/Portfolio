@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T06:00:56.197Z",
+  "createdAt": "2026-12-30T06:04:17.191Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -499,7 +499,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/App.tsx": {
-      "sha256": "6a6f6d26aa10ecf1fabd978ee56bd0c862b9cedc4e178e1a44ce74d14edcee84",
+      "sha256": "555112e75e2586014f321609c6bae2f667ea7c96d8cd705072d0f1beb2d5b37b",
       "mode": 420
     },
     "artifacts/portfolio/src/Bars.tsx": {
@@ -735,7 +735,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/data.ts": {
-      "sha256": "42741787ae451013be9ebf80c513403f634dd36bd1d6d4214f0537ad88ca7353",
+      "sha256": "30a3f8fd970e2fecfb2cc438d3837ff720badd167a9dfbd89f9105595cc2b26f",
       "mode": 420
     },
     "artifacts/portfolio/src/EtchCaseStudy.tsx": {
@@ -751,7 +751,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/index.css": {
-      "sha256": "7eea7b105d5aacb0c0582628d4a93c843f921df71d7e76f03e298f34477e710c",
+      "sha256": "bfdff5637d85ed4d6384aae54a07fe5a57d3436ae2e99020e14b5d1c6aeaa3bf",
       "mode": 420
     },
     "artifacts/portfolio/src/lib/analytics.ts": {
@@ -947,5 +947,5 @@
       "mode": 420
     }
   },
-  "signature": "43fb5398f25370dc4dac7657f89b275d647c1662cf0427de3cee260cdee9ee76"
+  "signature": "bc77ebcb04a82b081279db45b39c0e16a886d6f992d78b6f218d7ec12ac7da38"
 }
