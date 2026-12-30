@@ -760,6 +760,13 @@ function App() {
               <a href={urls[521]}>NASA photograph</a> using OpenAI for the Blue
               Moon portrait. Inspired by science, open data and this{" "}
               <a href={urls[525]}>2024 Webby winner</a>.
+              <p>Indiegogo performance reviews shared with permission.</p>
+              <p>
+                It should go without saying, but - Skunk Works® is a registered
+                trademark of Lockheed Martin Corporation. This website is not
+                affiliated with, endorsed by, or sponsored by Lockheed Martin
+                Corporation.
+              </p>
             </div>
           </details>
           <a className="top" href="#home">
