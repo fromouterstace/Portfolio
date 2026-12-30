@@ -481,7 +481,7 @@ function Shipped() {
 function Work() {
   return (
     <section id="work" className="wrap">
-      <small>03 / Portfolio</small>
+      <small>04 / Portfolio</small>
       <h2>
         Selected work
         <b />
@@ -659,8 +659,6 @@ function App() {
       <Hero />
       <main>
         <Shipped />
-        <CaseStudies />
-        <Work />
         <section id="performance">
           <Suspense
             fallback={<p className="wrap">Loading performance data…</p>}
@@ -668,10 +666,12 @@ function App() {
             <Metrics />
           </Suspense>
         </section>
+        <CaseStudies />
+        <Work />
         <section id="data">
           <div className="wrap split" id="reviews">
             <div>
-              <small>05 / Open-source datasets</small>
+              <small>06 / Open-source datasets</small>
               <h2>
                 Check my math
                 <b />
@@ -705,7 +705,7 @@ function App() {
           </div>
         </section>
         <section className="wrap" id="testimonials">
-          <small>06 / Testimonials</small>
+          <small>07 / Testimonials</small>
           <h2>
             Don’t take my word for it
             <b />
@@ -732,7 +732,7 @@ function App() {
           ))}
         </section>
         <section className="wrap" id="resume">
-          <small>07 / Resume</small>
+          <small>08 / Resume</small>
           <h2>
             Stacy Bradford
             <b />
@@ -781,7 +781,7 @@ function App() {
         <div className="wrap">
           <div className="split">
             <div>
-              <small>08 / Contact</small>
+              <small>09 / Contact</small>
               <h2>
                 Beam me up
                 <b />
