@@ -85,20 +85,27 @@ test("alerts report changes once and send a restoration when files match again",
     { kind: "new", path: "src/New.tsx" },
   ];
 
-  const active = await notifyChanges("test", changes, new Map(), deliver);
+  const now = () => "2026-12-29T19:52:00.000Z";
+  const active = await notifyChanges("test", changes, new Map(), deliver, now);
   assert.equal(active.size, 3);
   assert.equal(sent.length, 1);
+  assert.match(sent[0], /File integrity monitor · HIGH/);
+  assert.match(sent[0], /Time \(UTC\): 2026-12-29T19:52:00\.000Z/);
+  assert.match(sent[0], /Batch: 1\/1/);
+  assert.match(sent[0], /Summary: new: 1, changed: 1, missing: 1/);
   assert.match(sent[0], /changed `src\/App.tsx`/);
   assert.match(sent[0], /missing `public\/logo.svg`/);
   assert.match(sent[0], /new file `src\/New.tsx`/);
 
-  const unchanged = await notifyChanges("test", changes, active, deliver);
+  const unchanged = await notifyChanges("test", changes, active, deliver, now);
   assert.equal(unchanged.size, 3);
   assert.equal(sent.length, 1);
 
-  const restored = await notifyChanges("test", [], unchanged, deliver);
+  const restored = await notifyChanges("test", [], unchanged, deliver, now);
   assert.equal(restored.size, 0);
   assert.equal(sent.length, 2);
+  assert.match(sent[1], /File integrity monitor · INFO/);
+  assert.match(sent[1], /Summary: restored: 3/);
   assert.match(sent[1], /File integrity restored/);
 });
 

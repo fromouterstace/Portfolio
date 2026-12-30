@@ -20,11 +20,16 @@ function safeRequestId(value: string | number | undefined): string | undefined {
     .slice(0, 48);
 }
 
-function requestContext(req: RequestWithLogId) {
+function requestContext(
+  req: RequestWithLogId,
+  occurredAt = new Date().toISOString(),
+) {
   return {
     method: req.method.toUpperCase(),
     route: normalizeRoute(req.path),
     requestId: safeRequestId(req.id),
+    occurredAt,
+    environment: process.env.NODE_ENV ?? "unknown",
   };
 }
 
@@ -56,7 +61,11 @@ export function createApiRequestMonitor(
     next: NextFunction,
   ): void {
     const extendedReq = req as RequestWithLogId;
-    const context = requestContext(extendedReq);
+    const startedAt = Date.now();
+    const context = requestContext(
+      extendedReq,
+      new Date(startedAt).toISOString(),
+    );
 
     const ruleCode = findSqlInjectionIndicator(req.originalUrl, req.body);
     if (ruleCode) {
@@ -66,6 +75,7 @@ export function createApiRequestMonitor(
       );
       void report("security", {
         type: "suspicious_request",
+        severity: "HIGH",
         ...context,
         ruleCode,
       });
@@ -75,8 +85,10 @@ export function createApiRequestMonitor(
       if (res.statusCode < 500) return;
       const alert = {
         type: "api_5xx",
+        severity: "ERROR",
         ...context,
         statusCode: res.statusCode,
+        durationMs: Math.max(0, Date.now() - startedAt),
       };
       void report("security", alert);
       void report("logs", alert);
@@ -111,11 +123,13 @@ export function createApiErrorHandler(
     req.log.error({ ...context }, "Unhandled API request error");
     void report("security", {
       type: "api_5xx",
+      severity: "ERROR",
       ...context,
       statusCode,
     });
     void report("logs", {
       type: "api_5xx",
+      severity: "ERROR",
       ...context,
       statusCode,
     });

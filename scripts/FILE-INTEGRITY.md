@@ -5,7 +5,8 @@ workspace, including source, configuration, static assets, shared libraries,
 and `scripts/file-integrity-monitor.mjs`. It alerts the configured Discord
 `DISCORD_ALERTS_WEBHOOK` when it finds a changed, missing, or new file. It also
 checks executable permission bits and notices if the baseline file changes
-while the monitor is running.
+while the monitor is running. Change alerts include UTC time, severity, batch
+position, a count by change type, and the affected paths.
 
 ## Start it
 
@@ -37,9 +38,9 @@ file paths and change types.
 
 The baseline HMAC uses `SESSION_SECRET`, which is not stored in the workspace,
 and the signed snapshot includes the monitor's own source file. This detects
-ordinary changes to the baseline, source, or monitor. A monitor process cannot
-report if it is killed, the workspace is unavailable, or Discord cannot be
-reached; this is an integrity alert for the running Replit workspace, not a
-tamper-proof external security service.
+ordinary changes to the baseline, source, or monitor. The monitor does not send
+file contents. A monitor process cannot report if it is killed, the workspace is
+unavailable, or Discord cannot be reached; this is an integrity alert for the
+running Replit workspace, not a tamper-proof external security service.
 
 Run the included checks with `pnpm run test:integrity`.

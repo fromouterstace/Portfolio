@@ -4,9 +4,13 @@ export type AlertChannel = "security" | "logs";
 
 export type ApiAlert = {
   type: string;
+  severity?: string;
+  occurredAt?: string;
+  environment?: string;
   method?: string;
   route?: string;
   statusCode?: number;
+  durationMs?: number;
   requestId?: string;
   ruleCode?: string;
 };
@@ -62,6 +66,14 @@ export function normalizeRoute(route: string): string {
 
 function safeLabel(value: string | undefined, maxLength = 72): string {
   return (value ?? "unknown").replace(/[\r\n`<>]/g, "_").slice(0, maxLength);
+}
+
+function safeTimestamp(value: string | undefined): string {
+  if (!value) return "unknown";
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp)
+    ? new Date(timestamp).toISOString()
+    : "unknown";
 }
 
 function nestedValues(value: unknown): unknown[] {
@@ -211,13 +223,22 @@ export function formatApiAlert(
   suppressed = 0,
 ): string {
   const title = channel === "security" ? "API security event" : "API log alert";
+  const severity = safeLabel(
+    alert.severity ?? (channel === "security" ? "NOTICE" : "ERROR"),
+    16,
+  ).toUpperCase();
   const lines = [
-    title,
+    `${title} · ${severity}`,
     `Event: ${safeLabel(alert.type)}`,
+    `Time (UTC): ${safeTimestamp(alert.occurredAt)}`,
+    `Environment: ${safeLabel(alert.environment, 32)}`,
     `Method: ${safeLabel(alert.method, 10)}`,
     `Route: \`${normalizeRoute(alert.route ?? "unknown")}\``,
   ];
   if (alert.statusCode !== undefined) lines.push(`Status: ${alert.statusCode}`);
+  if (Number.isFinite(alert.durationMs) && alert.durationMs! >= 0) {
+    lines.push(`Response time: ${Math.round(alert.durationMs!)} ms`);
+  }
   if (alert.ruleCode) lines.push(`Rule: ${safeLabel(alert.ruleCode)}`);
   if (alert.requestId)
     lines.push(`Request ID: ${safeLabel(alert.requestId, 48)}`);

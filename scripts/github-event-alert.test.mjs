@@ -14,15 +14,27 @@ test("alerts failed workflow runs and skips successful runs", () => {
   const failed = buildGitHubAlert("workflow_run", {
     repository,
     workflow_run: {
+      id: 77001,
+      run_number: 42,
+      run_attempt: 2,
+      event: "push",
       conclusion: "failure",
       name: "Typecheck",
       head_branch: "main",
+      head_sha: "abcdef1234567890",
+      created_at: "2026-12-29T19:50:00Z",
+      updated_at: "2026-12-29T19:52:00Z",
       html_url:
         "https://github.com/fromouterstace/FromOuterStace/actions/runs/42",
     },
   });
   assert.match(failed, /GitHub Actions run failed/);
   assert.match(failed, /Conclusion: failure/);
+  assert.match(failed, /Run number: #42/);
+  assert.match(failed, /Attempt: 2/);
+  assert.match(failed, /Trigger: push/);
+  assert.match(failed, /Commit: abcdef123456/);
+  assert.match(failed, /Started \(UTC\): 2026-12-29T19:50:00\.000Z/);
   assert.equal(
     buildGitHubAlert("workflow_run", {
       repository,
@@ -37,13 +49,24 @@ test("alerts Dependabot pull requests without including arbitrary PR body text",
     repository,
     action: "opened",
     pull_request: {
+      number: 12,
       title: "Bump a package",
       body: "private issue details",
+      user: { login: "dependabot[bot]" },
       head: { ref: "dependabot/npm_and_yarn/library-2.0" },
+      base: { ref: "main" },
+      draft: false,
+      updated_at: "2026-12-29T19:52:00Z",
       html_url: "https://github.com/fromouterstace/FromOuterStace/pull/12",
     },
   });
   assert.match(alert, /Dependabot pull request/);
+  assert.match(alert, /Action: opened/);
+  assert.match(alert, /Pull request: #12/);
+  assert.match(alert, /dependabot\[bot\]/);
+  assert.match(alert, /→ main/);
+  assert.match(alert, /Draft: no/);
+  assert.match(alert, /Details: https:\/\/github.com/);
   assert.doesNotMatch(alert, /private issue details/);
   assert.equal(
     buildGitHubAlert("pull_request", {
@@ -63,6 +86,10 @@ test("alerts edits to workflow definitions but not other file changes", () => {
     repository,
     ref: "refs/heads/main",
     compare: "https://github.com/fromouterstace/FromOuterStace/compare/a...b",
+    head_commit: {
+      id: "0123456789abcdef",
+      timestamp: "2026-12-29T19:52:00Z",
+    },
     commits: [
       {
         added: [".github/workflows/ci.yml"],
@@ -73,6 +100,10 @@ test("alerts edits to workflow definitions but not other file changes", () => {
   });
   assert.match(alert, /workflow files changed/);
   assert.match(alert, /Changed workflow files: 1/);
+  assert.match(alert, /Commits in push: 1/);
+  assert.match(alert, /Head commit: 0123456789ab/);
+  assert.match(alert, /Commit time \(UTC\): 2026-12-29T19:52:00\.000Z/);
+  assert.match(alert, /• \.github\/workflows\/ci\.yml/);
   assert.equal(
     buildGitHubAlert("push", {
       repository,

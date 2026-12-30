@@ -5,9 +5,10 @@
 The API sends rate-limited alerts to `DISCORD_SECURITY_WEBHOOK` for detected
 SQL-injection patterns and API 5xx responses. API 5xx responses also go to
 `DISCORD_LOGS_WEBHOOK`. The log channel receives errors, not normal request
-traffic. Alerts contain a method, normalized route, status, request ID, and a
-rule code when relevant. They do not contain request bodies, query values,
-cookies, authorization headers, or visitor IP addresses.
+traffic. Alerts include severity, UTC time, environment, method, normalized
+route, request ID, status and response time for API 5xx events, and a rule code
+when relevant. They do not include request bodies, query values, cookies,
+authorization headers, visitor IP addresses, or user-agent strings.
 
 The SQL-injection checks look for a short list of high-confidence patterns.
 They can miss attacks and can produce false positives; they are an alerting
@@ -31,6 +32,14 @@ The workflow in `.github/workflows/github-alerts.yml` sends non-successful
 completed GitHub Actions runs, new or updated Dependabot pull requests, and
 edits to workflow definitions to `DISCORD_GITHUB_WEBHOOK`. It intentionally
 does not send successful routine runs.
+
+Failure alerts include the workflow, conclusion, branch, trigger, run number,
+attempt, run ID, commit, timestamps, and GitHub run URL when provided. Dependabot
+alerts include the action, PR number, title, source and base branches, author,
+draft state, update time, and PR URL. Workflow-definition alerts include the
+changed paths (up to eight), total count, commit count, head commit, timestamp,
+and compare URL when available. Event-provided free text is sanitized and PR
+bodies are not forwarded.
 
 For delivery, add a GitHub Actions repository secret named
 `DISCORD_GITHUB_WEBHOOK` in **Settings → Secrets and variables → Actions**. Use

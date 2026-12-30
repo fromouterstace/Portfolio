@@ -97,6 +97,11 @@ test("sends SQLi and 5xx alerts without forwarding query or body values", () => 
   const serialized = JSON.stringify(alerts);
   assert.doesNotMatch(serialized, /password|private request value/);
   assert.match(serialized, /SQLI_UNION_SELECT/);
+  assert.equal(alerts[0].alert.severity, "HIGH");
+  assert.equal(alerts[1].alert.severity, "ERROR");
+  assert.equal(alerts[1].alert.environment, process.env.NODE_ENV ?? "unknown");
+  assert.match(String(alerts[1].alert.occurredAt), /^\d{4}-\d\d-\d\dT/);
+  assert.equal(typeof alerts[1].alert.durationMs, "number");
 });
 
 test("reports unhandled errors with a generic response and no error details", () => {
@@ -125,6 +130,8 @@ test("reports unhandled errors with a generic response and no error details", ()
       ["logs", "api_5xx", 500],
     ],
   );
+  assert.ok(alerts.every(({ alert }) => alert.severity === "ERROR"));
+  assert.ok(alerts.every(({ alert }) => typeof alert.occurredAt === "string"));
 });
 
 test("keeps client request errors out of the 5xx alert channels", () => {

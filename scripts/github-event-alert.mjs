@@ -28,6 +28,25 @@ function repositoryName(event) {
   return safeText(event?.repository?.full_name, 100);
 }
 
+function optionalText(value, maxLength = 120) {
+  if (value === undefined || value === null || value === "") return undefined;
+  return safeText(value, maxLength);
+}
+
+function safeTimestamp(value) {
+  if (typeof value !== "string") return undefined;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp)
+    ? new Date(timestamp).toISOString()
+    : undefined;
+}
+
+function safeCommit(value) {
+  return typeof value === "string" && /^[a-f0-9]{7,40}$/i.test(value)
+    ? value.slice(0, 12)
+    : undefined;
+}
+
 function formatAlert(lines) {
   return lines.filter(Boolean).join("\n").slice(0, 1_700);
 }
@@ -38,12 +57,31 @@ function workflowRunAlert(event, repository) {
   if (!run || conclusion === "success" || conclusion === "unknown") return null;
 
   const url = safeGitHubUrl(run.html_url);
+  const runNumber = optionalText(run.run_number, 20);
+  const attempt = optionalText(run.run_attempt, 20);
+  const runId = optionalText(run.id, 32);
+  const commit = safeCommit(run.head_sha);
+  const startedAt = safeTimestamp(run.created_at);
+  const updatedAt = safeTimestamp(run.updated_at);
+  const title =
+    conclusion === "failure"
+      ? "GitHub Actions run failed · HIGH"
+      : `GitHub Actions run ended with ${conclusion} · HIGH`;
   return formatAlert([
-    "GitHub Actions run failed",
+    title,
     `Repository: ${repository}`,
     `Workflow: ${safeText(run.name)}`,
     `Conclusion: ${conclusion}`,
     `Branch: ${safeText(run.head_branch, 90)}`,
+    optionalText(run.event, 40)
+      ? `Trigger: ${safeText(run.event, 40)}`
+      : undefined,
+    runNumber ? `Run number: #${runNumber}` : undefined,
+    attempt ? `Attempt: ${attempt}` : undefined,
+    runId ? `Run ID: ${runId}` : undefined,
+    commit ? `Commit: ${commit}` : undefined,
+    startedAt ? `Started (UTC): ${startedAt}` : undefined,
+    updatedAt ? `Updated (UTC): ${updatedAt}` : undefined,
     url ? `Run: ${url}` : undefined,
   ]);
 }
@@ -62,12 +100,24 @@ function dependabotPullRequestAlert(event, repository) {
   }
 
   const url = safeGitHubUrl(pullRequest.html_url);
+  const action = safeText(event.action, 24);
+  const author = optionalText(pullRequest.user?.login, 80);
+  const baseBranch = optionalText(pullRequest.base?.ref, 90);
+  const number = optionalText(pullRequest.number, 20);
+  const updatedAt = safeTimestamp(pullRequest.updated_at);
   return formatAlert([
-    "Dependabot pull request",
+    "Dependabot pull request · INFO",
     `Repository: ${repository}`,
+    `Action: ${action}`,
+    number ? `Pull request: #${number}` : undefined,
     `Title: ${safeText(pullRequest.title)}`,
-    `Branch: ${safeText(headBranch, 100)}`,
-    url ? `Pull request: ${url}` : undefined,
+    `Branch: ${safeText(headBranch, 100)}${baseBranch ? ` → ${baseBranch}` : ""}`,
+    author ? `Author: ${author}` : undefined,
+    typeof pullRequest.draft === "boolean"
+      ? `Draft: ${pullRequest.draft ? "yes" : "no"}`
+      : undefined,
+    updatedAt ? `Updated (UTC): ${updatedAt}` : undefined,
+    url ? `Details: ${url}` : undefined,
   ]);
 }
 
@@ -93,11 +143,26 @@ function workflowFilesAlert(event, repository) {
 
   const compareUrl = safeGitHubUrl(event?.compare);
   const branch = String(event?.ref ?? "").replace(/^refs\/heads\//, "");
+  const commits = Array.isArray(event?.commits) ? event.commits : [];
+  const changedFiles = [...paths];
+  const visiblePaths = changedFiles
+    .slice(0, 8)
+    .map((path) => `• ${safeText(path, 180)}`);
+  const omittedCount = changedFiles.length - visiblePaths.length;
+  const commit = safeCommit(event?.head_commit?.id);
+  const occurredAt = safeTimestamp(event?.head_commit?.timestamp);
   return formatAlert([
-    "GitHub Actions workflow files changed",
+    "GitHub Actions workflow files changed · HIGH",
     `Repository: ${repository}`,
     `Branch: ${safeText(branch, 90)}`,
     `Changed workflow files: ${paths.size}`,
+    `Commits in push: ${commits.length}`,
+    commit ? `Head commit: ${commit}` : undefined,
+    occurredAt ? `Commit time (UTC): ${occurredAt}` : undefined,
+    ...visiblePaths,
+    omittedCount > 0
+      ? `Additional workflow files not shown: ${omittedCount}`
+      : undefined,
     compareUrl ? `Compare: ${compareUrl}` : undefined,
   ]);
 }

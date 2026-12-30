@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T03:30:17.195Z",
+  "createdAt": "2026-12-30T03:57:57.133Z",
   "entries": {
     ".github/workflows/github-alerts.yml": {
       "sha256": "767df63e21df1b6a17f9a498bae95ddc7e2ca9a67135d1493a97ecb9fe0d8e75",
@@ -43,11 +43,11 @@
       "mode": 420
     },
     "artifacts/api-server/src/lib/discord-alerts.test.ts": {
-      "sha256": "91f4c4a1eac231dca002ceb3f79182bbd45ff7d9afcb7554b75476a07b79bef9",
+      "sha256": "3d32e4e35d479acedf37061b377b5dc56663cc8389fed2e9805b8408ec5c3c78",
       "mode": 420
     },
     "artifacts/api-server/src/lib/discord-alerts.ts": {
-      "sha256": "e432152534ab8b1a882d3cd16ad91f579fddb656396745ce33eea4e4ee7a92a7",
+      "sha256": "297bd725773c64892f9d38f467d7311b9d8e27b5ef2e56944d6ff28535204dec",
       "mode": 420
     },
     "artifacts/api-server/src/lib/logger.ts": {
@@ -55,11 +55,11 @@
       "mode": 420
     },
     "artifacts/api-server/src/lib/security-monitor.test.ts": {
-      "sha256": "f3747e9ce9e3d227b15206487be9a42ef491f5b473a51ccf8531c9d3cffbe930",
+      "sha256": "4472639aa45feec9be3a5f84fc5f04d14d7fb4908332da51e80c745db2f25266",
       "mode": 420
     },
     "artifacts/api-server/src/lib/security-monitor.ts": {
-      "sha256": "061ef65cc6885145245c4df5fc89a5a7233bb936625c85c9efe6fcff5c6b4e43",
+      "sha256": "8639ce8718911ae5665c6dafac8b4b7a516db2276b04fa0ba693ec12fa8f7a33",
       "mode": 420
     },
     "artifacts/api-server/src/middlewares/.gitkeep": {
@@ -870,28 +870,32 @@
       "sha256": "bf131f715390fc4db20886f96fe822cf461f44f8952d21cae876c53aaf94d90b",
       "mode": 420
     },
+    "README.md": {
+      "sha256": "6c3d52894e8d880a40bddacc749645eef71f2e659eac03961b01d0a406403bb4",
+      "mode": 420
+    },
     "replit.md": {
-      "sha256": "21a531207c7ccc9ee881f8e0ce7e83ddd0c1b6e8fc2547bc563e648b56348f3e",
+      "sha256": "b126da4cdf5e3d93ed1231a331dc3af905b586ab13eae0c5edf2ce581779926c",
       "mode": 420
     },
     "scripts/file-integrity-monitor.mjs": {
-      "sha256": "e078317078dc03ef00de36fa41e73031524ee8a9b818e833dfe6bf47843d672a",
+      "sha256": "98e629d43735ca8601c2706211ddc13faa57e5597e7b1ffa49d1d5b57d205f97",
       "mode": 420
     },
     "scripts/file-integrity-monitor.test.mjs": {
-      "sha256": "f28a9df8d03813b1c4333a46e454cf8f3831ef9686ab6a0685fb47982e2e12fc",
+      "sha256": "1a91dc1b21a17d31ed5f8304ea8b6f92d21c5d717e3c5ac3a180e554ca797ca2",
       "mode": 420
     },
     "scripts/FILE-INTEGRITY.md": {
-      "sha256": "7184942aa6ad25b214dd55012944750406b29ff9bb3b741eba186609e2c65d52",
+      "sha256": "d291c6d59c8f4e04ce56c47fdceac0b91a9180367813fb63607ccf5c5b77ca90",
       "mode": 420
     },
     "scripts/github-event-alert.mjs": {
-      "sha256": "17fbd04fa09d596a9293d50053ae85d168f119b30b4b2d519b4f1a1de0221c2f",
+      "sha256": "146aaa771197d1e64885a904405218c63a0e5c462964ae56acc8b7fd6e49b5d0",
       "mode": 420
     },
     "scripts/github-event-alert.test.mjs": {
-      "sha256": "30dd87bce6169d46e91e98b8eea646c2831825748e90f282b646966b54a38d60",
+      "sha256": "3626beef3127432df13b44870431682d71be710f08e2d30044af0009cb75b833",
       "mode": 420
     },
     "scripts/package.json": {
@@ -903,7 +907,7 @@
       "mode": 420
     },
     "scripts/SECURITY-ALERTS.md": {
-      "sha256": "0de85f3d28ddeeb7c2cab087f56bb5ec677f891fd441265555ddacf9143773e2",
+      "sha256": "f40a27c8781d78afbba2905a2a1f4bf0ea20febb426ff77877a727895ab5211c",
       "mode": 420
     },
     "scripts/src/hello.ts": {
@@ -923,5 +927,5 @@
       "mode": 420
     }
   },
-  "signature": "714146fd8f66b171f6d9b472e7e24a9a19b3a5b4add9c9ba9c003a80e0c29127"
+  "signature": "21cbb08ac0fb9f5ba63fe7cfa603e287565923c9dc14759bbc58fd5473cef577"
 }

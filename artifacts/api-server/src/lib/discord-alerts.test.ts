@@ -38,9 +38,17 @@ test("formats alerts without query strings or request contents", () => {
     route: "/api/search?q=secret-value",
     ruleCode: "SQLI_UNION_SELECT",
     requestId: "request-42",
+    severity: "HIGH",
+    occurredAt: "2026-12-29T19:52:00.000Z",
+    environment: "production",
+    durationMs: 14.6,
   });
 
   assert.match(message, /API security event/);
+  assert.match(message, /HIGH/);
+  assert.match(message, /Time \(UTC\): 2026-12-29T19:52:00\.000Z/);
+  assert.match(message, /Environment: production/);
+  assert.match(message, /Response time: 15 ms/);
   assert.match(message, /\/api\/search/);
   assert.doesNotMatch(message, /secret-value/);
   assert.doesNotMatch(message, /cookie|authorization|body=/i);
@@ -60,7 +68,7 @@ test("normalizes path parameters before including routes in an alert", () => {
 test("sends a privacy-safe Discord webhook message to an allowed host", async () => {
   const calls: Array<{ url: URL; body: string }> = [];
   const reporter = createDiscordAlertReporter({
-    getWebhook: () => "https://discord.com/api/webhooks/123/fake",
+    getWebhook: (channel) => `https://discord.com/api/webhooks/${channel}/fake`,
     fetcher: async (input, init) => {
       calls.push({ url: new URL(String(input)), body: String(init?.body) });
       return new Response(null, { status: 204 });
@@ -68,20 +76,42 @@ test("sends a privacy-safe Discord webhook message to an allowed host", async ()
     warn: () => assert.fail("unexpected delivery warning"),
   });
 
+  await reporter("security", {
+    type: "suspicious_request",
+    severity: "HIGH",
+    occurredAt: "2026-12-29T19:52:00.000Z",
+    environment: "production",
+    method: "GET",
+    route: "/api/private?token=do-not-forward",
+    ruleCode: "SQLI_UNION_SELECT",
+    requestId: "req-7",
+  });
   await reporter("logs", {
     type: "api_5xx",
+    severity: "ERROR",
+    occurredAt: "2026-12-29T19:52:00.000Z",
+    environment: "production",
     method: "GET",
     route: "/api/private?token=do-not-forward",
     statusCode: 503,
+    durationMs: 84,
     requestId: "req-7",
   });
 
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
   assert.equal(calls[0].url.hostname, "discord.com");
   const payload = JSON.parse(calls[0].body);
   assert.equal(payload.allowed_mentions.parse.length, 0);
-  assert.match(payload.content, /Status: 503/);
+  assert.match(payload.content, /HIGH/);
+  assert.match(payload.content, /SQLI_UNION_SELECT/);
+  assert.match(payload.content, /Time \(UTC\): 2026-12-29T19:52:00\.000Z/);
   assert.doesNotMatch(payload.content, /do-not-forward/);
+
+  const logPayload = JSON.parse(calls[1].body);
+  assert.match(logPayload.content, /Status: 503/);
+  assert.match(logPayload.content, /Response time: 84 ms/);
+  assert.match(logPayload.content, /Environment: production/);
+  assert.doesNotMatch(logPayload.content, /do-not-forward/);
 });
 
 test("rejects non-Discord webhook destinations without sending", async () => {

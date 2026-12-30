@@ -239,7 +239,7 @@ function classifyNotifications(changes, previousIssues) {
   return { nextIssues, notifications };
 }
 
-function batchNotifications(notifications, maxLength = 1_700) {
+function batchNotifications(notifications, maxLength = 1_450) {
   const batches = [];
   let batch = [];
   let batchLength = 0;
@@ -255,6 +255,32 @@ function batchNotifications(notifications, maxLength = 1_700) {
   }
   if (batch.length) batches.push(batch);
   return batches;
+}
+
+function summarizeNotifications(notifications) {
+  const counts = { new: 0, changed: 0, missing: 0, restored: 0 };
+  for (const item of notifications) {
+    const kind = item.type === "restored" ? "restored" : item.issue.kind;
+    if (Object.hasOwn(counts, kind)) counts[kind] += 1;
+  }
+  return Object.entries(counts)
+    .filter(([, count]) => count > 0)
+    .map(([kind, count]) => `${kind}: ${count}`)
+    .join(", ");
+}
+
+function formatNotificationBatch(notifications, index, total, occurredAt) {
+  const hasActiveIssue = notifications.some((item) => item.type === "new");
+  const severity = hasActiveIssue ? "HIGH" : "INFO";
+  return [
+    `File integrity monitor · ${severity}`,
+    `Time (UTC): ${occurredAt}`,
+    `Batch: ${index + 1}/${total}`,
+    `Summary: ${summarizeNotifications(notifications)}`,
+    ...notifications.map((item) => item.message),
+  ]
+    .join("\n")
+    .slice(0, 1_700);
 }
 
 function addNewIssues(issues, notifications) {
@@ -366,9 +392,19 @@ function errorMessage(error) {
   return error instanceof Error ? error.message : "unknown error";
 }
 
-async function sendMonitorMessage(webhook, message, failureMessage) {
+async function sendMonitorMessage(
+  webhook,
+  message,
+  failureMessage,
+  severity = "INFO",
+) {
+  const content = [
+    `File integrity monitor · ${severity}`,
+    `Time (UTC): ${new Date().toISOString()}`,
+    message,
+  ].join("\n");
   try {
-    await sendDiscord(webhook, message);
+    await sendDiscord(webhook, content);
     return true;
   } catch (error) {
     if (failureMessage) {
@@ -389,7 +425,12 @@ async function updateBaselineAlert(webhook, baseline, wasAlerted) {
   const failureMessage = isChanged
     ? "Could not send a baseline integrity alert:"
     : "Could not send a baseline restoration message:";
-  const sent = await sendMonitorMessage(webhook, message, failureMessage);
+  const sent = await sendMonitorMessage(
+    webhook,
+    message,
+    failureMessage,
+    isChanged ? "HIGH" : "INFO",
+  );
   return sent ? isChanged : wasAlerted;
 }
 
@@ -409,6 +450,8 @@ async function reportScanFailure(webhook, error, wasAlerted) {
   return sendMonitorMessage(
     webhook,
     "File integrity alert: a workspace scan failed; check the monitor log.",
+    undefined,
+    "ERROR",
   );
 }
 
@@ -423,6 +466,7 @@ export async function notifyChanges(
   changes,
   previousIssues,
   deliver = sendDiscord,
+  now = () => new Date().toISOString(),
 ) {
   const { nextIssues, notifications } = classifyNotifications(
     changes,
@@ -430,9 +474,16 @@ export async function notifyChanges(
   );
   let notificationIndex = 0;
 
-  for (const batch of batchNotifications(notifications)) {
+  const batches = batchNotifications(notifications);
+  const occurredAt = now();
+  for (const [index, batch] of batches.entries()) {
     const notificationEnd = notificationIndex + batch.length;
-    const message = batch.map((item) => item.message).join("\n");
+    const message = formatNotificationBatch(
+      batch,
+      index,
+      batches.length,
+      occurredAt,
+    );
     try {
       await deliver(webhook, message);
       addNewIssues(nextIssues, batch);
