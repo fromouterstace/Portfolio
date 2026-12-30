@@ -157,7 +157,7 @@ h2 b {
 }
 .role-entry {
   display: inline-block;
-  margin-right: 0.28em;
+  margin-right: 0.56em;
   white-space: nowrap;
   animation: role-arrive 0.45s ease both;
 }

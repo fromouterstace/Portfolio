@@ -43,16 +43,9 @@ const roleDescriptors = [
   "Impact Driver",
   "Generalist",
   "Growth Hacker",
+  "Data Informed",
   "Closer",
 ];
-const shuffleDescriptors = (values: string[]) => {
-  const shuffled = [...values];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-};
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   {
@@ -73,56 +66,60 @@ const stats = [
 ];
 function RotatingDescriptors() {
   const initialRotation = {
-    current: roleDescriptors.slice(0, 3),
-    remaining: roleDescriptors.slice(3),
+    current: ["Closer", "Impact Driver", "GTM Geek"],
     cycle: 0,
+    changedIndex: null as number | null,
   };
-  const [rotation, setRotation] = useState({
-    ...initialRotation,
-  });
+  const [rotation, setRotation] = useState(initialRotation);
   const rotationRef = useRef(initialRotation);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let timer = 0;
-    const scheduleNext = () => {
-      timer = window.setTimeout(() => {
-        const previous = rotationRef.current;
-        let current: string[];
-        let remaining: string[];
-        if (previous.remaining.length >= 3) {
-          current = previous.remaining.slice(0, 3);
-          remaining = previous.remaining.slice(3);
-        } else {
-          let shuffled = shuffleDescriptors(roleDescriptors);
-          while (
-            [...shuffled.slice(0, 3)].sort().join("|") ===
-            [...previous.current].sort().join("|")
-          ) {
-            shuffled = shuffleDescriptors(roleDescriptors);
-          }
-          current = shuffled.slice(0, 3);
-          remaining = shuffled.slice(3);
-        }
-        const next = { current, remaining, cycle: previous.cycle + 1 };
-        rotationRef.current = next;
-        setRotation(next);
-        scheduleNext();
-      }, 3500 + Math.random() * 3500);
+    const rotateOneDescriptor = () => {
+      const previous = rotationRef.current;
+      const changedIndex = Math.floor(Math.random() * previous.current.length);
+      const available = roleDescriptors.filter(
+        (descriptor) => !previous.current.includes(descriptor),
+      );
+      const replacement = available[Math.floor(Math.random() * available.length)];
+      const current = [...previous.current];
+      current[changedIndex] = replacement;
+      const next = {
+        current,
+        cycle: previous.cycle + 1,
+        changedIndex,
+      };
+      rotationRef.current = next;
+      setRotation(next);
+      timer = window.setTimeout(
+        rotateOneDescriptor,
+        5000 + Math.random() * 2000,
+      );
     };
 
-    scheduleNext();
+    timer = window.setTimeout(
+      rotateOneDescriptor,
+      5000 + Math.random() * 2000,
+    );
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
-    <div className="roles" aria-label={roleDescriptors.join(", ")} aria-live="off">
+    <div
+      className="roles"
+      aria-label={roleDescriptors.join(", ")}
+      aria-live="off"
+    >
       {rotation.current.map((descriptor, index) => (
         <span
           className="role-entry"
-          key={`${rotation.cycle}-${index}-${descriptor}`}
-          style={{ animationDelay: `${index * 70}ms` }}
+          key={
+            rotation.changedIndex === index
+              ? `${rotation.cycle}-${index}-${descriptor}`
+              : `${index}-${descriptor}`
+          }
         >
           {descriptor}
           <b>.</b>
