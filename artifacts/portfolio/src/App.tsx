@@ -420,7 +420,7 @@ function Shipped() {
       <article className="split product">
         <div>
           <h3>Glyph</h3>
-          <p className="tag">A human empowerment tool for GTM.</p>
+          <p className="tag">A sales email insights tool for DIY GTM.</p>
           <p>
             <strong>The problem.</strong> What happens after you hit Send? And
             how much of it can you honestly claim to know?
