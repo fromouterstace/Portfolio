@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-30T05:26:03.519Z",
+  "createdAt": "2026-12-30T05:58:15.946Z",
   "entries": {
     ".config/chromium/Crash Reports/settings.dat": {
       "sha256": "8f42aa897ca546d8597e81d9df4e22398afde7dc5fae3045e7cd6810dfdb5383",
@@ -438,6 +438,10 @@
       "sha256": "ee2e23952aee9a2ef77961807112f1ec18e2704440c3cd1daf84b8e26790843d",
       "mode": 420
     },
+    "artifacts/portfolio/public/images/nigel-and-stacy-original-drawing.webp": {
+      "sha256": "89a6853baac87dc176a0a235c94a222f7de2ab8f5275a3b35f0000ef4ae1085b",
+      "mode": 420
+    },
     "artifacts/portfolio/public/images/nigel-moi-moon-translucent.webp": {
       "sha256": "adf6093fc206361507e2b5959be33d39b7b7c9216a09ec18d909e581285423d2",
       "mode": 420
@@ -495,7 +499,7 @@
       "mode": 420
     },
     "artifacts/portfolio/src/App.tsx": {
-      "sha256": "1fb55ef03faec5c172bbaef9a206c865e503e913f8d0e04753e443b861650c70",
+      "sha256": "6f1d5b471e7e787115f1b93a1aee0b5bbfa0050490d39bf42e3229b86d681925",
       "mode": 420
     },
     "artifacts/portfolio/src/Bars.tsx": {
@@ -943,5 +947,5 @@
       "mode": 420
     }
   },
-  "signature": "26e557048cb8dda82ddac7eeeaa0a7089d0419f71d5a4b22373c47949f12fe97"
+  "signature": "5c32f61d677c8fb4f4f933dd3f8bcbbaaa99753cfd4158bdb160ab7c8a3f78c5"
 }

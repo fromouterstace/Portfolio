@@ -736,8 +736,7 @@ function App() {
             </summary>
             <div>
               <img
-                loading="lazy"
-                src={img("nigel-stacy-drawing-by-christine-carlin")}
+                src={img("nigel-and-stacy-original-drawing")}
                 alt="Original drawing"
               />
               Nigel and I thank{" "}
