@@ -721,9 +721,8 @@ footer details img {
 footer .actions {
   flex-wrap: wrap;
 }
-.case {
-  border-top: var(--line);
-  padding-top: 40px;
+.case > summary {
+  display: flex;
 }
 .case > .split {
   margin-bottom: 32px;
@@ -748,9 +747,6 @@ footer .actions {
 .case .meta {
   font-size: 14px;
   color: #c5c4c9;
-}
-.case details > summary {
-  display: flex;
 }
 .results {
   display: grid;

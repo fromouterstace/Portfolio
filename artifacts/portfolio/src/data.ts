@@ -73,7 +73,7 @@ export const resume = [
   "●Hosted go-to-market strategy sessions for founders, and brought customer feedback to Product and Engineering to inform the roadmap",
   "Interim Director of Hardware, Indiegogo | December 2021 – September 2022",
   "●Led a 10+ person sales team through a management transition, then rebuilt it after a reduction in force left four people",
-  "●Doubled the team’s close rate in one quarter, from 21% to 45%, while closing 12 deals myself at a 55% close rate",
+  "●Doubled the team’s close rate in one quarter, from 21% to 47.6%, while closing 12 deals myself at a 55% close rate",
   "●Created 111 opportunities to win campaigns from Kickstarter in Q1 2022, up from 53 in all of 2021",
   "●Launched an outbound program for small and mid-sized businesses. Its SDR turned 455 leads into 23 closed deals in Q2 2022",
   "●Wrote the team’s 28-page Rules of Engagement and built its first Salesforce revenue forecasting model",
