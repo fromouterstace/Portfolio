@@ -126,6 +126,29 @@ export default function EtchCaseStudy() {
           Work began May 2025 · Status as of January 2026
         </p>
 
+        <div className="etch-metrics" aria-label="Reported process baseline">
+          <article>
+            <strong>97</strong>
+            <span>
+              purchase orders in 2025, tracked in one person’s spreadsheet by
+              early October
+            </span>
+          </article>
+          <article>
+            <strong>3+ months</strong>
+            <span>from finding a stone to its arrival in Houston</span>
+          </article>
+          <article>
+            <strong>20+ min</strong>
+            <span>of typing to enter a single container</span>
+          </article>
+        </div>
+
+        <blockquote className="etch-takeaway">
+          That translates into an average of 2+ weeks per year etch saves each
+          individual Procurement and Sales team members in annual time savings.
+        </blockquote>
+
         <div className="split etch-intro">
           <div>
             <h3>One Inventory Item. One etchID.</h3>
@@ -162,29 +185,6 @@ export default function EtchCaseStudy() {
             />
           </figure>
         </div>
-
-        <div className="etch-metrics" aria-label="Reported process baseline">
-          <article>
-            <strong>97</strong>
-            <span>
-              purchase orders in 2025, tracked in one person’s spreadsheet by
-              early October
-            </span>
-          </article>
-          <article>
-            <strong>3+ months</strong>
-            <span>from finding a stone to its arrival in Houston</span>
-          </article>
-          <article>
-            <strong>20+ min</strong>
-            <span>of typing to enter a single container</span>
-          </article>
-        </div>
-
-        <blockquote className="etch-takeaway">
-          That translates into an average of 2+ weeks per year etch saves each
-          individual Procurement and Sales team members in annual time savings.
-        </blockquote>
 
         <h3>Four people, four versions of the same problem</h3>
         <div className="etch-stakeholders">
