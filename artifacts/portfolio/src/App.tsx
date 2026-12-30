@@ -722,6 +722,17 @@ function App() {
                 </a>
                 <a
                   className="btn"
+                  href="https://x.com/fromouterstace"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_clicked", { method: "x" })
+                  }
+                >
+                  Twitter <ArrowUpRight size={17} />
+                </a>
+                <a
+                  className="btn"
                   href="https://tally.so/embed/mOgZDR?alignLeft=1"
                   onClick={() =>
                     trackEvent("contact_clicked", { method: "comment_form" })
