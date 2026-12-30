@@ -54,7 +54,7 @@ export default function Metrics() {
 
   return (
     <div className="wrap metrics">
-      <small>02 / Performance &amp; Impact</small>
+      <small>03 / Performance &amp; Impact</small>
       <h2>
         Performance and Impact
         <b />

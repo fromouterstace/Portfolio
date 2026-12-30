@@ -20,7 +20,7 @@ import { trackEvent } from "./lib/analytics";
 import { files, quotes, resume, urls } from "./data";
 const base = import.meta.env.BASE_URL;
 const img = (id: string) => base + "images/" + id + ".webp";
-const nav = ["Work", "Datasets", "Testimonials", "Resume"];
+const nav = ["Shipped", "Work", "Datasets", "Testimonials", "Resume"];
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
   { icon: Rocket, value: "$75M+", label: "Creator Impact" },
@@ -270,10 +270,102 @@ function Project({
     </details>
   );
 }
+function Shipped() {
+  return (
+    <section id="shipped" className="wrap">
+      <small>01 / Shipped</small>
+      <h2>
+        Things I’ve built
+        <b />
+      </h2>
+      <p className="lede">
+        I spent years selling and listening. Then I started shipping. Built on
+        Replit, with the receipts on GitHub.
+      </p>
+
+      <article className="split product">
+        <div>
+          <h3>etch.</h3>
+          <p className="tag">The first OS for the natural stone industry.</p>
+          <p>
+            <strong>The problem.</strong> Supplier invoices took 20 minutes each
+            to key in by hand. I interviewed procurement, operations, sales and
+            finance teams to learn how stone really moves.
+          </p>
+          <p>
+            <strong>The build.</strong> As sole developer at Texas Counter
+            Fitters, I built an ERP platform in about eight months that tracks
+            every slab from container to client, across warehouse, showroom,
+            sales and books.
+          </p>
+          <p>
+            <strong>Under the hood.</strong> Claude vision turns supplier
+            invoices and packing lists into structured data. Quotes lock their
+            reservations, and each organization’s data is walled off in the
+            database.
+          </p>
+          <div className="links">
+            <Out url="https://etch.rocks">Visit etch</Out>
+            <Out url="https://github.com/fromouterstace/etch">etch code</Out>
+          </div>
+        </div>
+        <img
+          loading="lazy"
+          src={img("etch-home")}
+          alt="The etch home page showing its natural stone inventory on a phone and laptop"
+        />
+      </article>
+
+      <article className="split product">
+        <div>
+          <h3>Glyph</h3>
+          <p className="tag">A human empowerment tool for GTM.</p>
+          <p>
+            <strong>The problem.</strong> What happens after you hit Send? And
+            how much of it can you honestly claim to know?
+          </p>
+          <p>
+            <strong>The build.</strong> Sales email tracking that lives inside
+            Gmail through a browser extension, without taking over the Send
+            button. Messages, contacts, link clicks and matched replies land in
+            one workspace, with calendar availability built in.
+          </p>
+          <p>
+            <strong>The principle.</strong> A signal is not a certainty. Glyph
+            never passes off a pixel load as proof that a person read your
+            email.
+          </p>
+          <div className="links">
+            <Out url="https://glyph.rocks">Visit Glyph</Out>
+            <Out url="https://github.com/fromouterstace/Glyph">Glyph code</Out>
+          </div>
+        </div>
+        <blockquote>
+          One pixel. More context. No mind-reading
+          <b>.</b>
+        </blockquote>
+      </article>
+
+      <article className="product">
+        <small>In the workshop</small>
+        <h3>Suizy</h3>
+        <p>
+          A meeting assistant meant to turn conversations into structured,
+          actionable knowledge, starting with one command in Google Chat:
+          “@Suizy join.” Early days: the architecture comes first.
+        </p>
+        <div className="links">
+          <Out url="https://github.com/fromouterstace/suizy">Suizy code</Out>
+          <Out url="https://github.com/fromouterstace">All of my GitHub</Out>
+        </div>
+      </article>
+    </section>
+  );
+}
 function Work() {
   return (
     <section id="work" className="wrap">
-      <small>01 / Portfolio</small>
+      <small>02 / Portfolio</small>
       <h2>
         Selected work
         <b />
@@ -450,6 +542,7 @@ function App() {
       <Sky />
       <Hero />
       <main>
+        <Shipped />
         <Work />
         <section id="performance">
           <Metrics />
@@ -457,7 +550,7 @@ function App() {
         <section id="data">
           <div className="wrap split" id="reviews">
             <div>
-              <small>03 / Open-source datasets</small>
+              <small>04 / Open-source datasets</small>
               <h2>
                 Check my math
                 <b />
@@ -491,7 +584,7 @@ function App() {
           </div>
         </section>
         <section className="wrap" id="testimonials">
-          <small>04 / Testimonials</small>
+          <small>05 / Testimonials</small>
           <h2>
             Don’t take my word for it
             <b />
@@ -517,7 +610,7 @@ function App() {
           ))}
         </section>
         <section className="wrap" id="resume">
-          <small>05 / Resume</small>
+          <small>06 / Resume</small>
           <h2>
             Stacy Bradford
             <b />
@@ -566,7 +659,7 @@ function App() {
         <div className="wrap">
           <div className="split">
             <div>
-              <small>06 / Contact</small>
+              <small>07 / Contact</small>
               <h2>
                 Get in touch
                 <b />
