@@ -43,9 +43,9 @@ const saleSteps = [
 
 const productFlow = [
   {
-    title: "Read supplier paperwork",
+    title: "Data integrity",
     detail:
-      "Upload an invoice or packing list. Claude’s vision model turns it into structured data for a person to check.",
+      "Upload any document, whether from Customs or issued to clients. Claude Vision reads it with 95%+ accuracy and turns it into structured data for a human in the middle to confirm ahead of entry.",
   },
   {
     title: "Track the shipment",
