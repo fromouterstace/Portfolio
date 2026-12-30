@@ -203,7 +203,7 @@ function Hero() {
             <div className="actions">
               <a
                 className="btn hot"
-                href="#work"
+                href="#shipped"
                 onClick={() =>
                   trackEvent("cta_clicked", { cta: "explore_work" })
                 }
