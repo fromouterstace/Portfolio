@@ -389,21 +389,22 @@ function Shipped() {
           <h3>etch.</h3>
           <p className="tag">The first OS for the natural stone industry.</p>
           <p>
-            <strong>The problem.</strong> Supplier invoices took 20 minutes each
-            to key in by hand. I interviewed procurement, operations, sales and
-            finance teams to learn how stone really moves.
+            <strong>The problem.</strong> The natural stone industry was stuck
+            in the techstack stone age. Manual data entry, lack of repeatable
+            processes, and with the industry being in a techstack desert - the
+            problem was complex. My resolve was steadfast.
           </p>
           <p>
-            <strong>The build.</strong> As sole developer at Texas Counter
-            Fitters, I built an ERP platform in about eight months that tracks
-            every slab from container to client, across warehouse, showroom,
-            sales and books.
+            <strong>The build.</strong> An end-to-end modular ERP/CRM with
+            automated AI workflows, a standardized product journey, and
+            business logic that includes visually semantic identifiers that
+            comport an entire industry to one standard.
           </p>
           <p>
-            <strong>Under the hood.</strong> Claude vision turns supplier
-            invoices and packing lists into structured data. Quotes lock their
-            reservations, and each organization’s data is walled off in the
-            database.
+            <strong>Under the hood.</strong> Claude Vision, ACE Procurement,
+            queriable business reporting, and bring your own payment processor -
+            the tools to increase productivity and empower the natural stone
+            industry unlike ever before.
           </p>
           <div className="links">
             <Out url="https://etch.rocks">Visit etch</Out>
