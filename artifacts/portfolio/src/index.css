@@ -732,8 +732,9 @@ footer .actions {
   border-radius: 8px;
 }
 .case-etch > summary img {
-  aspect-ratio: 1.6;
-  object-fit: cover;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  background: #fff;
 }
 .case summary span {
   font-size: inherit;

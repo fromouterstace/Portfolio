@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { trackEvent } from "./lib/analytics";
 
-const etchPreview = import.meta.env.BASE_URL + "images/etch-home.webp";
+const etchPreview = import.meta.env.BASE_URL + "images/etch-social-share.png";
 
 const researchFindings = [
   {
@@ -112,8 +112,7 @@ export default function EtchCaseStudy() {
       <summary>
         <img
           src={etchPreview}
-          alt="Etch prototype showing natural stone inventory on a phone and laptop"
-          loading="lazy"
+          alt="Etch logo with the tagline Your business, unsiloed"
         />
         <span>Etch, an ERP for the natural stone industry</span>
         <Plus aria-hidden="true" />
