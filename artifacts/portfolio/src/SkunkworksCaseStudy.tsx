@@ -124,6 +124,11 @@ export default function SkunkworksCaseStudy() {
             closed by sales brought in over 95%+ of funds raised during that
             time.
           </p>
+          <p>
+            The above disproportional success is largely attributed to the
+            Growth Team that I led, known internally as Skunkworks. Below is our
+            repeatable playbook for expanding categories at Indiegogo.
+          </p>
         </div>
         <img loading="lazy" src={mascot} alt="Skunk Works skunk mascot" />
       </div>
