@@ -102,7 +102,7 @@ nav,
 .hot {
   background: var(--red);
   border-color: transparent;
-  color: #100d0c;
+  color: #fff;
 }
 .menu {
   display: none;
