@@ -208,6 +208,7 @@ details[open] > div {
   border-block: var(--line);
   padding: 38px 0;
   justify-content: space-between;
+  align-items: stretch;
   gap: 0;
 }
 .stat {
@@ -215,6 +216,13 @@ details[open] > div {
   text-align: center;
   font-size: clamp(13px, 1.05vw, 16px);
   color: #c5c4c9;
+}
+.stat-note {
+  margin: 8px auto 0;
+  padding: 0 12px;
+  max-width: 28ch;
+  font-size: 13px;
+  line-height: 1.45;
 }
 .stat + .stat {
   border-left: var(--line);

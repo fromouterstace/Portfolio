@@ -31,10 +31,26 @@ const nav = [
 ];
 const stats = [
   { icon: TrendingUp, value: "$5M+", label: "Growth Hacked Revenue" },
-  { icon: Rocket, value: "$75M+", label: "Creator Impact" },
+  {
+    icon: Rocket,
+    value: "$75M+",
+    label: "raised by creators",
+    note: "On Indiegogo, using playbooks I tailored, tested and scaled",
+  },
   { icon: Trophy, value: "2x", label: "Annual Revenue Team Leader" },
-  { icon: Timer, value: "8", label: "Hire to Promotion (avg.)" },
-  { icon: Layers, value: "4+", label: "Team Skillset" },
+  {
+    icon: Timer,
+    value: "8",
+    unit: "Months",
+    label: "Hire to Promotion (avg.)",
+  },
+  {
+    icon: Layers,
+    value: "4",
+    unit: "teams",
+    label: "one GTM motion",
+    note: "Worked across sales, marketing, business intelligence and sales enablement",
+  },
 ];
 function Sky() {
   return (
@@ -225,14 +241,15 @@ function Hero() {
           <Moon />
         </div>
         <div className="stats">
-          {stats.map(({ icon: Icon, value, label }) => (
+          {stats.map(({ icon: Icon, value, unit, label, note }) => (
             <div className="stat" key={label} data-testid={"stat-" + value}>
               <Icon />
               <strong>
                 {value}
-                {value === "8" && <span> Months</span>}
+                {unit && <span> {unit}</span>}
               </strong>
               {label}
+              {note && <p className="stat-note">{note}</p>}
             </div>
           ))}
         </div>
